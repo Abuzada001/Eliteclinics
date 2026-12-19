@@ -1,43 +1,34 @@
-# Elite Clinics Website — Setup & Deployment Guide
+# Elite Clinics Website — Setup & Operations Guide
 
-This website is built with pure HTML5, CSS3, Vanilla JavaScript, SVG icons, and optimized WebP/PNG imagery—requiring **zero paid subscriptions, databases, or servers**.
+This website is built with pure HTML5, CSS3, Vanilla JavaScript, lightweight SVG icons, and optimized WebP/PNG imagery—requiring **zero paid subscriptions, databases, or servers**.
 
 ---
 
 ## 1. Appointment & Contact Form Email Delivery (`contact.eliteclinics@gmail.com`)
 
-The appointment inquiry form on `contact.html` is pre-configured in `assets/js/contact.js` to send all patient inquiries directly to **`contact.eliteclinics@gmail.com`** via **FormSubmit** (free static-form routing):
+During testing, **FormSubmit** (`formsubmit.co`) timed out from this network (`HTTP 000`). To guarantee fast, reliable submissions to **`contact.eliteclinics@gmail.com`** (plus an online response dashboard), we strongly recommend connecting a free **Formspree** endpoint:
 
-1. Open the website over `http://` or `https://` (either via a local dev server or after deploying to GitHub Pages). *(Note: Opening `contact.html` directly via `file:///` will block external AJAX form submissions due to browser CORS restrictions.)*
-2. Submit one test inquiry from `contact.html`.
-3. Check the inbox of **`contact.eliteclinics@gmail.com`** for FormSubmit's one-time activation email and click **Activate Form**.
-4. All future inquiries will arrive directly at `contact.eliteclinics@gmail.com` with full patient details (`Full Name`, `Age`, `Phone Number`, `Email Address`, `Dental Service Required`, `Message or Description`) and Reply-To set to the patient's email.
-
----
-
-## 2. How to Share as a Single Website Link (When Ready to Publish)
-
-Once you are ready to share the website publicly with friends or patients as a single clickable link:
-1. Ensure all files are pushed to your GitHub repository (`https://github.com/Abuzada001/Eliteclinics`).
-2. On GitHub, open **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and click **Save**.
-4. GitHub will generate your single shareable link (e.g., `https://abuzada001.github.io/Elite-clinics/`).
+1. Go to [https://formspree.io/](https://formspree.io/) and sign up free using **`contact.eliteclinics@gmail.com`**.
+2. Click **+ New Form**, name it `Elite Clinics Appointments`, and copy your endpoint URL (e.g. `https://formspree.io/f/xabcdefg`).
+3. Open `assets/js/contact.js` and paste it on line 13:
+   ```js
+   const FORMSPREE_ENDPOINT = "https://formspree.io/f/xabcdefg";
+   ```
+4. Save and push to GitHub. Submissions will deliver to `contact.eliteclinics@gmail.com` and appear in your Formspree dashboard. *(If `FORMSPREE_ENDPOINT` is left blank, the form tries FormSubmit with a 6.5-second timeout and offers instant one-click Email App / WhatsApp fallbacks if FormSubmit is unreachable.)*
 
 ---
 
-## 3. Update Your Production Domain for SEO
+## 2. Live Website Domain & SEO Files
 
-Before submitting to Google Search Console after publishing, replace `https://eliteclinics.example` with your real live URL in:
-- `index.html`, `services.html`, `consultants.html`, `contact.html` (`<link rel="canonical">`, `og:url`, `og:image`, and JSON-LD URLs)
-- `sitemap.xml`
-- `robots.txt`
-- `llms.txt`
+All canonical URLs, Open Graph tags, JSON-LD structured data, `sitemap.xml`, `robots.txt`, and `llms.txt` are configured for:
+- **`https://elite-clinics.pages.dev/`**
 
 ---
 
-## 4. Brand Logo & Favicon Assets
+## 3. Brand Logo & Favicon Assets
 
 All transparent branding files derived from your tooth logo are stored in `assets/brand/`:
-- `logo-mark.png` & `favicon.png` — Transparent PNG tooth symbol
+- `logo-mark.webp` & `logo-mark.png` — Transparent tooth symbol used in the header
+- `favicon.png` — 512×512 transparent browser tab & Apple touch icon
 - `logo.png` — Light-background horizontal lockup
-- `logo-dark.png` — Dark-background dual-color **ELITE** (green) **CLINICS** (cream) lockup
+- `logo-dark.webp` & `logo-dark.png` — Dark-background dual-color **ELITE** (green) **CLINICS** (cream) lockup

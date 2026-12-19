@@ -412,15 +412,13 @@ ul, ol {
   top: 0;
   z-index: 100;
   height: var(--header-height);
-  background-color: rgba(250, 247, 242, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: rgba(250, 247, 242, 0.97);
   border-bottom: 1px solid var(--border-subtle);
   transition: background-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(250, 247, 242, 0.96);
+  background-color: #faf7f2;
   box-shadow: var(--shadow-xs);
 }
 
@@ -943,14 +941,17 @@ ul, ol {
   overflow: hidden;
   background-color: var(--bg-beige);
   box-shadow: var(--shadow-lg);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 4;
+  max-height: 540px;
+  margin-inline: auto;
 }
 
 .hero__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1.2s var(--ease-out);
+  object-position: center 42%;
+  transition: transform 0.9s var(--ease-out);
 }
 
 .hero__frame:hover .hero__img {
@@ -1056,12 +1057,11 @@ ul, ol {
   flex-direction: column;
   padding: 2.1rem 1.85rem;
   border-radius: var(--radius-lg);
-  background: rgba(250, 247, 242, 0.06);
+  background: rgba(250, 247, 242, 0.07);
   border: 1px solid rgba(158, 216, 133, 0.22);
-  backdrop-filter: blur(8px);
   overflow: hidden;
-  transition: transform 0.45s var(--ease-out), background-color 0.4s var(--ease-out),
-    border-color 0.4s var(--ease-out), box-shadow 0.45s var(--ease-out);
+  transition: transform 0.4s var(--ease-out), background-color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out), box-shadow 0.4s var(--ease-out);
 }
 
 .showcase-card::before {
@@ -1320,15 +1320,22 @@ ul, ol {
   font-weight: 500;
 }
 
+/* Reserve catalogue height before JS populates cards to keep CLS near 0 */
 .services-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.65rem;
+  min-height: 3200px;
+}
+
+.services-grid.is-ready {
+  min-height: 0;
 }
 
 @media (min-width: 640px) {
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 1800px;
   }
 }
 
@@ -1336,6 +1343,7 @@ ul, ol {
   .services-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
+    min-height: 1280px;
   }
 }
 
@@ -2224,7 +2232,143 @@ textarea.form-control {
 .site-footer {
   background-color: var(--forest-dark);
   color: rgba(250, 247, 242, 0.85);
-  padding-block: 4rem 2rem;
+  padding-block: 4rem 5rem;
+}
+
+/* ---------- FAQ / AEO Accordion ---------- */
+.faq-list {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.faq-item {
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.35rem;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.faq-item[open] {
+  border-color: var(--accent-sage);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 36px;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: var(--forest-dark);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item__icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--accent-tint);
+  color: var(--forest-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.faq-item[open] .faq-item__icon {
+  transform: rotate(45deg);
+  background-color: var(--forest-dark);
+  color: var(--bg-cream);
+}
+
+.faq-item__answer {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.95rem;
+  color: var(--text-body);
+  line-height: 1.68;
+}
+
+/* ---------- Button Loading Spinner ---------- */
+.btn.is-loading {
+  opacity: 0.85;
+  cursor: wait;
+}
+
+.btn__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(250, 247, 242, 0.35);
+  border-top-color: var(--bg-cream);
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Floating WhatsApp Chat Button ---------- */
+.whatsapp-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 160;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.78rem;
+  border-radius: var(--radius-pill);
+  background-color: #25d366;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(18, 140, 72, 0.36);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  transition: transform 0.3s var(--ease-out), background-color 0.25s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.whatsapp-float:hover,
+.whatsapp-float:focus-visible {
+  background-color: #1ebe5d;
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 14px 30px rgba(18, 140, 72, 0.45);
+}
+
+.whatsapp-float:active,
+.whatsapp-float.is-active-touch {
+  transform: scale(0.95);
+}
+
+.whatsapp-float__label {
+  display: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding-right: 0.25rem;
+}
+
+@media (min-width: 768px) {
+  .whatsapp-float {
+    right: 24px;
+    bottom: 24px;
+    padding: 0.78rem 1.05rem;
+  }
+  .whatsapp-float__label {
+    display: inline-block;
+  }
 }
 
 .footer-grid {
@@ -2276,12 +2420,30 @@ textarea.form-control {
   color: rgba(250, 247, 242, 0.68);
 }
 
-/* ---------- Scroll & Load Animations ---------- */
-.reveal {
+/* ---------- Scroll & Load Animations (Mobile & Desktop Reliable) ---------- */
+/* Scroll reveals hide only non-hero elements when JS IntersectionObserver is active */
+html.js-reveal-ready .reveal:not(.is-visible) {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity var(--transition-slow), transform var(--transition-slow);
-  will-change: opacity, transform;
+  transform: translateY(18px);
+}
+
+/* Hero elements stay visible at opacity:1 for fast LCP, using subtle GPU slide-in */
+@keyframes heroSlideUp {
+  from { transform: translateY(12px); }
+  to { transform: translateY(0); }
+}
+
+.hero .reveal,
+html.js-reveal-ready .hero .reveal {
+  opacity: 1;
+  transform: none;
+  animation: heroSlideUp 0.55s var(--ease-out) both;
+}
+
+.reveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
 }
 
 .reveal.is-visible {
@@ -2289,9 +2451,9 @@ textarea.form-control {
   transform: translateY(0);
 }
 
-.reveal-delay-1 { transition-delay: 0.08s; }
-.reveal-delay-2 { transition-delay: 0.16s; }
-.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-1 { transition-delay: 0.06s; }
+.reveal-delay-2 { transition-delay: 0.12s; }
+.reveal-delay-3 { transition-delay: 0.18s; }
 
 /* Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
@@ -2305,6 +2467,7 @@ textarea.form-control {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  html.js-reveal-ready .reveal:not(.is-visible),
   .reveal {
     opacity: 1;
     transform: none;

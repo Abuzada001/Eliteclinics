@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eliteclinics.example/sitemap.xml
+Sitemap: https://elite-clinics.pages.dev/sitemap.xml

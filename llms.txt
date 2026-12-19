@@ -1,16 +1,17 @@
 # Elite Clinics
 
-> Modern, patient-first dental healthcare clinic located in Faisalabad, Pakistan, combining 15+ years of clinical experience, 10+ specialized dental services, and international patients dealing experience.
+> Modern, patient-first dental clinic in Faisalabad, Pakistan, combining 15+ years of clinical experience, 10+ specialized dental services, and international patients dealing experience.
 
 ## Pages
-- [Home](https://eliteclinics.example/): Clinic overview, 15+ years experience, 10+ dental services, international patients care, and The Elite Difference.
-- [Our Services](https://eliteclinics.example/services.html): Complete catalogue of 12 dental treatments with treatment explanations, purpose & benefits, and patient indications.
-- [Our Consultants](https://eliteclinics.example/consultants.html): Profiles for Sheikh Zaka Ur Rehman and Dr. Awais Qarni.
-- [Contact & Support](https://eliteclinics.example/contact.html): Clinic location, seasonal working hours, and online appointment inquiry form.
+- [Home](https://elite-clinics.pages.dev/): Clinic overview, 15+ years experience, 10+ dental services, international patients care, THE ELITE DIFFERENCE, and patient FAQs.
+- [Our Services](https://elite-clinics.pages.dev/services.html): Complete catalogue of 12 dental treatments with treatment explanations, purpose & benefits, and patient indications.
+- [Our Consultants](https://elite-clinics.pages.dev/consultants.html): Profiles for Sheikh Zaka Ur Rehman and Dr. Awais Qarni.
+- [Location & Hours](https://elite-clinics.pages.dev/location.html): Full clinic address, Google Maps directions link, seasonal opening hours, and phone/WhatsApp/email contacts.
+- [Contact & Support](https://elite-clinics.pages.dev/contact.html): Online appointment inquiry form routed to contact.eliteclinics@gmail.com.
 
 ## Consultants
-- **Sheikh Zaka Ur Rehman** — Appointed at Central Jail Faisalabad
-- **Dr. Awais Qarni** — Appointed at Faisalabad Institute of Cardiology
+- **Sheikh Zaka Ur Rehman** — Appointed at Central Jail Faisalabad · General Dentistry, Dental Preservation & Restorative Dental Care · Phone: +92 322 622 1225
+- **Dr. Awais Qarni** — Appointed at Faisalabad Institute of Cardiology · Comprehensive Clinical Dentistry, Extractions & Prosthetic Care · Phone/WhatsApp: +92 321 696 5630
 
 ## Dental Services Provided
 1. Wisdom-Tooth Extraction
@@ -28,6 +29,7 @@
 
 ## Location & Working Hours
 - **Address:** Elite Clinics, Small D-Ground Near Punjab Bank, Faisalabad, Pakistan
+- **WhatsApp:** +92 321 696 5630 (https://wa.me/923216965630)
 - **Email:** contact.eliteclinics@gmail.com
 - **Summer Hours:** 6:00 PM – 10:00 PM
 - **Winter Hours:** 6:30 PM – 9:30 PM

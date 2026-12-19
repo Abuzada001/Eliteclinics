@@ -1,6 +1,7 @@
 /**
  * ELITE CLINICS — Core Interactive & Motion Controller
- * Lightweight vanilla JS: navigation drawer, scroll header, reveal animations.
+ * Lightweight vanilla JS: navigation drawer, mobile-reliable scroll reveals,
+ * touch feedback animations, and count-up indicators.
  */
 (function () {
   "use strict";
@@ -66,14 +67,28 @@
     });
   }
 
-  // 4. Scroll-triggered reveals respecting prefers-reduced-motion
-  const revealItems = document.querySelectorAll(".reveal");
+  // 4. Mobile & desktop scroll-triggered reveals (never traps hidden elements)
+  const revealItems = Array.from(document.querySelectorAll(".reveal")).filter(
+    (el) => !el.closest(".hero")
+  );
   if (revealItems.length > 0) {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
       revealItems.forEach((el) => el.classList.add("is-visible"));
     } else {
+      document.documentElement.classList.add("js-reveal-ready");
+
+      const revealVisibleNow = () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        revealItems.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= vh + 40) {
+            el.classList.add("is-visible");
+          }
+        });
+      };
+
       const observer = new IntersectionObserver(
         (entries, obs) => {
           entries.forEach((entry) => {
@@ -83,40 +98,45 @@
             }
           });
         },
-        { threshold: 0.05, rootMargin: "0px 0px -10px 0px" }
+        { threshold: 0.01, rootMargin: "50px 0px 50px 0px" }
       );
 
       revealItems.forEach((el) => observer.observe(el));
+      revealVisibleNow();
+
+      // Safety sweep so scrolled/fast-navigated mobile elements never remain invisible
+      window.addEventListener("scroll", revealVisibleNow, { passive: true });
+      setTimeout(() => {
+        revealItems.forEach((el) => {
+          if (el.getBoundingClientRect().top <= (window.innerHeight || 900) + 120) {
+            el.classList.add("is-visible");
+          }
+        });
+      }, 900);
     }
   }
 
-  // 4b. Ensure interactive card & brand-name animations trigger cleanly on mobile touchscreens
-  const interactiveCards = document.querySelectorAll(
-    ".brand-lockup, .brand-pill, .showcase-card, .diff-point, .consultant-card, .info-card, .product-card"
-  );
+  // 4b. Mobile touchscreen tap feedback animations (auto-clears cleanly)
+  const interactiveSelector =
+    ".brand-lockup, .brand-pill, .showcase-card, .diff-point, .consultant-card, .info-card, .product-card, .whatsapp-float";
+  const interactiveCards = document.querySelectorAll(interactiveSelector);
+  let touchTimer = null;
+
   if (interactiveCards.length > 0) {
     interactiveCards.forEach((card) => {
       card.addEventListener(
         "touchstart",
         () => {
+          if (touchTimer) clearTimeout(touchTimer);
           interactiveCards.forEach((other) => {
             if (other !== card) other.classList.remove("is-active-touch");
           });
           card.classList.add("is-active-touch");
+          touchTimer = setTimeout(() => card.classList.remove("is-active-touch"), 750);
         },
         { passive: true }
       );
     });
-
-    document.addEventListener(
-      "touchstart",
-      (event) => {
-        if (!event.target.closest(".brand-lockup, .brand-pill, .showcase-card, .diff-point, .consultant-card, .info-card, .product-card")) {
-          interactiveCards.forEach((c) => c.classList.remove("is-active-touch"));
-        }
-      },
-      { passive: true }
-    );
   }
 
   // 5. Smooth count-up animation for key clinic figures (15+, 10+)
@@ -124,13 +144,15 @@
   if (counters.length > 0) {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const animateCounter = (el) => {
+      if (el.dataset.counted === "1") return;
+      el.dataset.counted = "1";
       const target = Number(el.getAttribute("data-count-to"));
       const suffix = el.getAttribute("data-suffix") || "";
       if (prefersReduced || Number.isNaN(target)) {
         el.textContent = `${target}${suffix}`;
         return;
       }
-      const duration = 900;
+      const duration = 850;
       const startTime = performance.now();
       const step = (now) => {
         const progress = Math.min((now - startTime) / duration, 1);
@@ -154,7 +176,7 @@
             }
           });
         },
-        { threshold: 0.25 }
+        { threshold: 0.1 }
       );
       counters.forEach((el) => counterObserver.observe(el));
     }

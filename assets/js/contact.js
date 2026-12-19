@@ -1,14 +1,17 @@
 /**
  * ELITE CLINICS — Appointment & Customer Support Form Handler
- * Configured to deliver all submissions to contact.eliteclinics@gmail.com
- * via FormSubmit (free static-hosting compatible email & submission routing)
- * with complete client-side validation and URL service prefill.
+ * Sends inquiries to contact.eliteclinics@gmail.com via FormSubmit
+ * with validation, duplicate-submission lock, loading indicator, and pre-fill.
  */
 (function () {
   "use strict";
 
   const RECIPIENT_EMAIL = "contact.eliteclinics@gmail.com";
+  // Recommended: Paste your free Formspree endpoint URL for contact.eliteclinics@gmail.com
+  // (e.g., "https://formspree.io/f/yourFormId"). Leave empty to use FormSubmit fallback.
+  const FORMSPREE_ENDPOINT = "";
   const FORMSUBMIT_AJAX_ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+  const SUBMIT_ENDPOINT = FORMSPREE_ENDPOINT || FORMSUBMIT_AJAX_ENDPOINT;
 
   const form = document.getElementById("appointment-form");
   if (!form) return;
@@ -23,6 +26,8 @@
   const honeypotInput = document.getElementById("website-company");
   const submitBtn = document.getElementById("submit-btn");
   const statusBox = document.getElementById("form-status");
+
+  let isSubmitting = false;
 
   // Auto-select service when arriving from Services page (?service=...)
   const params = new URLSearchParams(window.location.search);
@@ -76,13 +81,15 @@
       setFieldError(phoneInput, "");
     }
 
-    const emailVal = emailInput.value.trim();
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (!emailRegex.test(emailVal)) {
-      setFieldError(emailInput, "Please enter a valid email address.");
-      isValid = false;
-    } else {
-      setFieldError(emailInput, "");
+    if (emailInput) {
+      const emailVal = emailInput.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if (emailVal && !emailRegex.test(emailVal)) {
+        setFieldError(emailInput, "Please enter a valid email address.");
+        isValid = false;
+      } else {
+        setFieldError(emailInput, "");
+      }
     }
 
     if (!serviceSelect.value) {
@@ -117,6 +124,18 @@
     statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
+  function setLoadingState(loading) {
+    isSubmitting = loading;
+    submitBtn.disabled = loading;
+    submitBtn.classList.toggle("is-loading", loading);
+    submitBtn.setAttribute("aria-busy", loading ? "true" : "false");
+    if (loading) {
+      submitBtn.innerHTML = '<span class="btn__spinner" aria-hidden="true"></span> Sending Inquiry...';
+    } else {
+      submitBtn.textContent = "Submit Appointment Inquiry";
+    }
+  }
+
   [fullNameInput, ageInput, phoneInput, emailInput, serviceSelect, messageInput, consentCheckbox].forEach((el) => {
     if (!el) return;
     el.addEventListener("input", () => setFieldError(el, ""));
@@ -125,6 +144,9 @@
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    // Prevent accidental duplicate submissions
+    if (isSubmitting) return;
 
     // Silent honeypot check for automated spam bots
     if (honeypotInput && honeypotInput.value.trim() !== "") {
@@ -137,69 +159,90 @@
       return;
     }
 
+    const emailVal = emailInput ? emailInput.value.trim() : "";
+
     if (window.location.protocol === "file:") {
       const subject = encodeURIComponent(`Elite Clinics Inquiry: ${serviceSelect.value} — ${fullNameInput.value.trim()}`);
       const body = encodeURIComponent(
         `Full Name: ${fullNameInput.value.trim()}\n` +
         `Age: ${ageInput.value.trim()}\n` +
         `Phone Number: ${phoneInput.value.trim()}\n` +
-        `Email Address: ${emailInput.value.trim()}\n` +
+        (emailVal ? `Email Address: ${emailVal}\n` : "") +
         `Dental Service Required: ${serviceSelect.value}\n\n` +
         `Message:\n${messageInput.value.trim()}`
       );
       showStatus(
         "error",
-        `<strong>Local File Mode Notice:</strong> Browsers block background web-form delivery when opening files directly from <code>file://</code>. Once hosted (e.g., GitHub Pages) or served via a local server (<code>http://</code>), this button sends automatically. For local testing right now, you can <a href="mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}" style="text-decoration:underline;font-weight:700;">click here to open this filled inquiry in your Email App</a> and send to <strong>${RECIPIENT_EMAIL}</strong>.`
+        `<strong>Local File Mode Notice:</strong> Browsers block background web-form delivery when opening files directly via <code>file://</code>. On the live website (<code>https://elite-clinics.pages.dev/</code>), this sends automatically. For offline testing now, <a href="mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}" style="text-decoration:underline;font-weight:700;">click here to open this inquiry in your Email App</a> or <a href="https://wa.me/923216965630?text=${encodeURIComponent("Hello Elite Clinics, I would like to inquire about " + serviceSelect.value + ".")}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">message us on WhatsApp</a>.`
       );
       return;
     }
 
-    submitBtn.disabled = true;
-    const originalLabel = submitBtn.textContent;
-    submitBtn.textContent = "Sending Inquiry...";
+    setLoadingState(true);
 
     const payload = {
       "Full Name": fullNameInput.value.trim(),
       Age: ageInput.value.trim(),
       "Phone Number": phoneInput.value.trim(),
-      "Email Address": emailInput.value.trim(),
+      "Email Address": emailVal || "Not provided",
       "Dental Service Required": serviceSelect.value,
       "Message or Description": messageInput.value.trim(),
-      _replyto: emailInput.value.trim(),
       _subject: `New Elite Clinics Inquiry: ${serviceSelect.value} — ${fullNameInput.value.trim()}`,
       _template: "table"
     };
+    if (emailVal) payload._replyto = emailVal;
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 6500);
 
     try {
-      const response = await fetch(FORMSUBMIT_AJAX_ENDPOINT, {
+      const response = await fetch(SUBMIT_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json"
         },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: controller.signal
       });
 
       const data = await response.json().catch(() => ({}));
+      const isFormspreeOk = Boolean(FORMSPREE_ENDPOINT) && response.ok;
+      const isFormSubmitOk = response.ok && (data.success === "true" || data.success === true);
 
-      if (response.ok && (data.success === "true" || data.success === true)) {
+      if (isFormspreeOk || isFormSubmitOk) {
         form.reset();
         showStatus(
           "success",
-          `<strong>Thank you, ${payload["Full Name"]}.</strong> Your appointment inquiry for <strong>${payload["Dental Service Required"]}</strong> has been sent to <strong>${RECIPIENT_EMAIL}</strong>. Our team at Elite Clinics will review your message and contact you shortly during clinic hours.`
+          `<strong>Thank you, ${payload["Full Name"]}.</strong> Your appointment inquiry for <strong>${payload["Dental Service Required"]}</strong> has been delivered to <strong>${RECIPIENT_EMAIL}</strong>. Our team at Elite Clinics will review your message and respond shortly.`
         );
       } else {
-        const msg = data && data.message ? data.message : "We could not deliver your inquiry right now. Please verify your details and try again.";
+        const msg =
+          data && data.message
+            ? data.message
+            : "We could not confirm delivery of your inquiry right now. Please try again or contact us on WhatsApp (+92 321 696 5630).";
         showStatus("error", `<strong>Submission Notice:</strong> ${msg}`);
       }
     } catch (_err) {
+      const subject = encodeURIComponent(`Elite Clinics Inquiry: ${serviceSelect.value} — ${fullNameInput.value.trim()}`);
+      const body = encodeURIComponent(
+        `Full Name: ${fullNameInput.value.trim()}\n` +
+        `Age: ${ageInput.value.trim()}\n` +
+        `Phone Number: ${phoneInput.value.trim()}\n` +
+        (emailVal ? `Email Address: ${emailVal}\n` : "") +
+        `Dental Service Required: ${serviceSelect.value}\n\n` +
+        `Message:\n${messageInput.value.trim()}`
+      );
+      const waText = encodeURIComponent(
+        `Hello Elite Clinics, I would like to inquire about ${serviceSelect.value}. Name: ${fullNameInput.value.trim()}, Age: ${ageInput.value.trim()}, Phone: ${phoneInput.value.trim()}. ${messageInput.value.trim()}`
+      );
       showStatus(
         "error",
-        `<strong>Network Error:</strong> Unable to reach the submission service. Please check your internet connection or email <strong>${RECIPIENT_EMAIL}</strong> directly.`
+        `<strong>Submission Timed Out / Network Error:</strong> The form service did not respond in time. To reach us immediately without delay, <a href="mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}" style="text-decoration:underline;font-weight:700;">send via Email (${RECIPIENT_EMAIL})</a> or <a href="https://wa.me/923216965630?text=${waText}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">send directly on WhatsApp (+92 321 696 5630)</a>.`
       );
     } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = originalLabel;
+      clearTimeout(timeoutId);
+      setLoadingState(false);
     }
   });
 })();

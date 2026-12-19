@@ -1,7 +1,7 @@
 /**
  * ELITE CLINICS — Product-Style Dental Services Catalogue & Detail Drawer
- * Handles category filtering, deep-linking (#service-slug), and instant
- * click-to-open treatment details when clicking a service image or card action.
+ * Responsive WebP srcset imagery, lazy loading, category filtering,
+ * deep-linking (#service-slug), and instant click-to-open treatment details.
  */
 (function () {
   "use strict";
@@ -14,6 +14,7 @@
       categorySlug: "surgery",
       shortDesc: "Gentle, precision removal of impacted or misaligned third molars to protect surrounding teeth.",
       image: "assets/images/services/wisdom-tooth-extraction.webp",
+      imageSm: "assets/images/services/wisdom-tooth-extraction-sm.webp",
       alt: "Dentist reviewing patient dental X-ray radiograph for wisdom-tooth extraction",
       explanation:
         "Wisdom-tooth extraction is a minor oral surgical procedure to safely remove one or more third molars at the back of the jaw when they lack space to erupt properly or grow at an angle. At Elite Clinics, every extraction begins with a careful clinical evaluation and effective local anaesthesia so you remain comfortable throughout.",
@@ -33,6 +34,7 @@
       categorySlug: "surgery",
       shortDesc: "Calm, minimally invasive removal of visible damaged teeth under comfortable local anaesthesia.",
       image: "assets/images/services/simple-extraction.webp",
+      imageSm: "assets/images/services/simple-extraction-sm.webp",
       alt: "Dentist reassuring and examining a patient in the dental chair for simple extraction",
       explanation:
         "A simple extraction removes a tooth that is fully visible above the gumline when it can no longer be restored safely. Using gentle elevation instruments and controlled technique under thorough numbing, the tooth is loosened and removed with minimal trauma to surrounding bone and gum tissue.",
@@ -48,10 +50,11 @@
     {
       id: "root-canal-treatment",
       name: "Root Canal Treatment",
-      category: "Restorative",
+      category: "Restorative Dentistry",
       categorySlug: "restorative",
       shortDesc: "Tooth-saving endodontic therapy that clears deep infection and preserves your natural smile.",
       image: "assets/images/services/root-canal-treatment.webp",
+      imageSm: "assets/images/services/root-canal-treatment-sm.webp",
       alt: "Root canal endodontic procedure illustration showing precision canal cleaning inside tooth",
       explanation:
         "Root canal treatment (endodontic therapy) treats infection or inflammation inside the pulp chamber and root canals of a tooth. The damaged pulp is carefully removed, the internal canals are thoroughly disinfected and shaped, and the tooth is sealed with a biocompatible filling to prevent reinfection.",
@@ -67,10 +70,11 @@
     {
       id: "teeth-polishing",
       name: "Teeth Polishing",
-      category: "Preventive & Hygiene",
+      category: "Preventive and Hygiene",
       categorySlug: "preventive",
       shortDesc: "Smooth surface refinement that lifts everyday stains and leaves enamel feeling noticeably clean.",
       image: "assets/images/services/teeth-polishing.webp",
+      imageSm: "assets/images/services/teeth-polishing-sm.webp",
       alt: "Patient smiling brightly during gentle dental teeth polishing treatment",
       explanation:
         "Teeth polishing is a gentle preventive finishing procedure performed with specialized prophy paste and soft rotating cups or brushes. It removes extrinsic surface stains from tea, coffee, or food while smoothing microscopic roughness on tooth enamel.",
@@ -86,10 +90,11 @@
     {
       id: "full-denture",
       name: "Full Denture",
-      category: "Cosmetic & Prosthetics",
+      category: "Cosmetic Dentistry",
       categorySlug: "cosmetic",
       shortDesc: "Custom-fitted complete arch prosthetics crafted for natural facial support, speech, and chewing.",
       image: "assets/images/services/full-denture.webp",
+      imageSm: "assets/images/services/full-denture-sm.webp",
       alt: "Complete upper and lower full denture dental prosthesis",
       explanation:
         "A full (complete) denture is a custom-crafted removable appliance designed to replace an entire upper or lower arch of missing teeth. Careful impressions, jaw-bite measurements, and shade matching ensure the prosthesis fits securely, supports facial contours, and looks natural.",
@@ -105,10 +110,11 @@
     {
       id: "teeth-scaling-and-cleaning",
       name: "Teeth Scaling and Cleaning",
-      category: "Preventive & Hygiene",
+      category: "Preventive and Hygiene",
       categorySlug: "preventive",
       shortDesc: "Ultrasonic plaque and tartar removal to keep gums healthy, calm, and inflammation-free.",
       image: "assets/images/services/teeth-scaling-cleaning.webp",
+      imageSm: "assets/images/services/teeth-scaling-cleaning-sm.webp",
       alt: "Dental team performing gentle teeth scaling and cleaning for a patient",
       explanation:
         "Teeth scaling and cleaning uses gentle ultrasonic vibrations and fine hand instruments to remove hardened tartar (calculus) and soft bacterial plaque from tooth surfaces and along the gumline where everyday brushing cannot reach.",
@@ -124,10 +130,11 @@
     {
       id: "dental-fillings",
       name: "Dental Fillings",
-      category: "Restorative",
+      category: "Restorative Dentistry",
       categorySlug: "restorative",
       shortDesc: "Natural tooth-coloured composite restorations that seal cavities and rebuild tooth strength.",
       image: "assets/images/services/dental-fillings.webp",
+      imageSm: "assets/images/services/dental-fillings-sm.webp",
       alt: "Dentist curing a tooth-coloured dental filling for a patient",
       explanation:
         "Dental fillings repair teeth affected by decay or minor chipping. After gently clearing away decayed tooth structure, we bond tooth-coloured composite resin in layers, shaping and polishing it to match your natural bite and enamel shade seamlessly.",
@@ -147,6 +154,7 @@
       categorySlug: "orthodontics",
       shortDesc: "Structured alignment care to guide teeth and jaws into balanced, healthy harmony.",
       image: "assets/images/services/braces-orthodontics.webp",
+      imageSm: "assets/images/services/braces-orthodontics-sm.webp",
       alt: "Patient smiling with ceramic orthodontic dental braces",
       explanation:
         "Braces and orthodontic treatment apply gentle, measured forces over time to move crowded, spaced, or misaligned teeth into healthier positions and harmonize your upper and lower bite.",
@@ -162,10 +170,11 @@
     {
       id: "dental-veneers",
       name: "Dental Veneers",
-      category: "Cosmetic & Prosthetics",
+      category: "Cosmetic Dentistry",
       categorySlug: "cosmetic",
       shortDesc: "Ultra-thin custom facings crafted to refine tooth shade, symmetry, and smile confidence.",
       image: "assets/images/services/dental-veneers.webp",
+      imageSm: "assets/images/services/dental-veneers-sm.webp",
       alt: "Close-up of porcelain dental veneer being placed cleanly onto front tooth",
       explanation:
         "Dental veneers are wafer-thin, custom-made shells bonded to the front surfaces of visible teeth. Designed around your facial proportions and preferred natural shade, they gently refine tooth shape, length, spacing, and colour.",
@@ -181,10 +190,11 @@
     {
       id: "dental-crowns-and-bridges",
       name: "Dental Crowns and Bridges",
-      category: "Cosmetic & Prosthetics",
+      category: "Cosmetic Dentistry",
       categorySlug: "cosmetic",
       shortDesc: "Durable full-coverage caps and fixed spans restoring broken or missing teeth.",
       image: "assets/images/services/dental-crowns-bridges.webp",
+      imageSm: "assets/images/services/dental-crowns-bridges-sm.webp",
       alt: "Dental crown and fixed bridge restoration showing replacement of missing teeth",
       explanation:
         "A dental crown completely encases a weakened or root-canal-treated tooth to restore its strength and natural contour, while a dental bridge anchors across adjacent supporting teeth to permanently fill a gap left by one or more missing teeth.",
@@ -204,6 +214,7 @@
       categorySlug: "surgery",
       shortDesc: "Comprehensive surgical and non-surgical extraction care focused on comfort and clean recovery.",
       image: "assets/images/services/tooth-extraction.webp",
+      imageSm: "assets/images/services/tooth-extraction-sm.webp",
       alt: "Dentist performing careful tooth examination and extraction care for a patient",
       explanation:
         "General tooth extraction covers both straightforward and complex surgical removals—such as broken-down roots or teeth beneath the gumline—performed with meticulous sterile technique, gentle tissue handling, and clear aftercare support.",
@@ -219,10 +230,11 @@
     {
       id: "dental-implants",
       name: "Dental Implants",
-      category: "Cosmetic & Prosthetics",
+      category: "Cosmetic Dentistry",
       categorySlug: "cosmetic",
       shortDesc: "Biocompatible root replacements designed to anchor lifelike teeth for long-term stability.",
       image: "assets/images/services/dental-implants.webp",
+      imageSm: "assets/images/services/dental-implants-sm.webp",
       alt: "Dentist demonstrating a custom dental implant restoration model",
       explanation:
         "A dental implant replaces the root of a missing tooth using a biocompatible titanium post placed carefully into the jawbone. Once integrated with the bone, a custom crown or prosthetic is attached on top, functioning and feeling closely like a natural tooth.",
@@ -237,7 +249,6 @@
     }
   ];
 
-  // Expose service list globally if needed by other scripts
   window.ELITE_SERVICES = SERVICES;
 
   const grid = document.getElementById("services-grid");
@@ -245,7 +256,6 @@
   const countEl = document.getElementById("catalogue-count");
   const directoryContainer = document.getElementById("treatment-directory-grid");
 
-  // Modal elements
   const backdrop = document.getElementById("service-modal-backdrop");
   const closeBtn = document.getElementById("service-modal-close");
   const modalImg = document.getElementById("modal-service-img");
@@ -263,12 +273,11 @@
   let activeIndex = 0;
   let lastFocusedTrigger = null;
 
-  // Render Boutique Product Cards
   function renderCards() {
     const fragment = document.createDocumentFragment();
     SERVICES.forEach((service, index) => {
       const card = document.createElement("article");
-      card.className = "product-card reveal is-visible";
+      card.className = "product-card";
       card.dataset.category = service.categorySlug;
       card.dataset.serviceId = service.id;
 
@@ -276,11 +285,13 @@
         <button type="button" class="product-card__media" data-open-service="${index}" aria-label="View details for ${service.name}">
           <img
             class="product-card__img"
-            src="${service.image}"
+            src="${service.imageSm}"
+            srcset="${service.imageSm} 440w, ${service.image} 720w"
+            sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 380px"
             alt="${service.alt}"
-            width="800"
-            height="600"
-            loading="${index < 3 ? "eager" : "lazy"}"
+            width="720"
+            height="540"
+            loading="${index < 2 ? "eager" : "lazy"}"
             decoding="async"
           >
           <span class="product-card__badge">${service.category}</span>
@@ -294,7 +305,7 @@
               Treatment Details
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
-            <a class="product-card__book" href="contact.html?service=${encodeURIComponent(service.name)}">Book</a>
+            <a class="product-card__book" href="contact.html?service=${encodeURIComponent(service.name)}">Inquire</a>
           </div>
         </div>
       `;
@@ -303,9 +314,9 @@
 
     grid.innerHTML = "";
     grid.appendChild(fragment);
+    grid.classList.add("is-ready");
   }
 
-  // Render SEO-friendly expandable Treatment Directory
   function renderDirectory() {
     if (!directoryContainer) return;
     const fragment = document.createDocumentFragment();
@@ -327,6 +338,7 @@
           <p><strong>Purpose &amp; Benefits:</strong></p>
           <ul class="service-modal__list">${benefitsHtml}</ul>
           <p><strong>Who May Need It:</strong> ${service.whoNeeds}</p>
+          <p style="margin-top:0.5rem;"><a class="btn btn--soft btn--sm" href="contact.html?service=${encodeURIComponent(service.name)}">Inquire About ${service.name}</a></p>
         </div>
       `;
       fragment.appendChild(details);
@@ -378,7 +390,6 @@
     }
   }
 
-  // Event delegation for clicking service image or detail button
   grid.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-open-service]");
     if (!trigger) return;
@@ -420,7 +431,6 @@
     }
   });
 
-  // Category filter pills
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const selected = btn.dataset.filter;
@@ -442,7 +452,6 @@
     });
   });
 
-  // Initialize catalogue and check URL hash for auto-opening a treatment
   renderCards();
   renderDirectory();
 

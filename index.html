@@ -3,27 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elite Clinics | Modern Dental Care in Faisalabad</title>
-  <meta name="description" content="Welcome to Elite Clinics in Small D-Ground, Faisalabad. Delivering patient-first dental care with 15+ years of experience, 10+ dental services, and international patients dealing experience.">
+  <title>Elite Clinics | Trusted Dentist &amp; Dental Clinic in Faisalabad</title>
+  <meta name="description" content="Elite Clinics is a patient-first dental clinic in Faisalabad (Small D-Ground Near Punjab Bank). 15+ years experience, 10+ dental services in Faisalabad, and international patient care.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://eliteclinics.example/">
+  <link rel="canonical" href="https://elite-clinics.pages.dev/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Elite Clinics">
   <meta property="og:title" content="Elite Clinics – Where Every Smile Finds Its Confidence">
-  <meta property="og:description" content="Calm, modern dentistry in Faisalabad with 15+ years of experience, 10+ specialized services, and dedicated care for local and international patients.">
-  <meta property="og:url" content="https://eliteclinics.example/">
-  <meta property="og:image" content="https://eliteclinics.example/assets/images/hero-clinic.webp">
+  <meta property="og:description" content="Modern dentist in Faisalabad with 15+ years of experience, 10+ specialized dental services, and dedicated care for local and international patients.">
+  <meta property="og:url" content="https://elite-clinics.pages.dev/">
+  <meta property="og:image" content="https://elite-clinics.pages.dev/assets/images/hero-clinic.webp">
 
   <!-- Brand Favicons -->
   <link rel="icon" type="image/png" sizes="512x512" href="assets/brand/favicon.png">
   <link rel="apple-touch-icon" href="assets/brand/favicon.png">
 
-  <!-- Performance-Optimized Fonts -->
+  <!-- Preload Hero LCP Image -->
+  <link rel="preload" as="image" href="assets/images/hero-clinic.webp" imagesrcset="assets/images/hero-clinic-sm.webp 480w, assets/images/hero-clinic.webp 720w" imagesizes="(max-width: 640px) 92vw, 480px" fetchpriority="high">
+
+  <!-- Non-Render-Blocking Font Loading -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
 
   <link rel="stylesheet" href="assets/css/styles.css">
 
@@ -34,13 +38,14 @@
     "@graph": [
       {
         "@type": "Dentist",
-        "@id": "https://eliteclinics.example/#clinic",
+        "@id": "https://elite-clinics.pages.dev/#clinic",
         "name": "Elite Clinics",
-        "url": "https://eliteclinics.example/",
+        "url": "https://elite-clinics.pages.dev/",
         "email": "contact.eliteclinics@gmail.com",
-        "logo": "https://eliteclinics.example/assets/brand/logo.png",
-        "image": "https://eliteclinics.example/assets/images/hero-clinic.webp",
-        "description": "Elite Clinics provides modern, patient-centered dental care in Faisalabad with 15+ years of experience, 10+ dental services, and experience caring for international patients.",
+        "telephone": "+92-321-6965630",
+        "logo": "https://elite-clinics.pages.dev/assets/brand/logo.png",
+        "image": "https://elite-clinics.pages.dev/assets/images/hero-clinic.webp",
+        "description": "Elite Clinics is a modern dental clinic in Faisalabad offering patient-first dental services with 15+ years of experience, 10+ treatments, and care for local and international patients.",
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Elite Clinics, Small D-Ground Near Punjab Bank",
@@ -66,19 +71,89 @@
         "medicalSpecialty": "Dentistry"
       },
       {
-        "@type": "WebSite",
-        "@id": "https://eliteclinics.example/#website",
-        "url": "https://eliteclinics.example/",
+        "@type": "Organization",
+        "@id": "https://elite-clinics.pages.dev/#organization",
         "name": "Elite Clinics",
-        "publisher": { "@id": "https://eliteclinics.example/#clinic" }
+        "url": "https://elite-clinics.pages.dev/",
+        "logo": "https://elite-clinics.pages.dev/assets/brand/logo.png",
+        "email": "contact.eliteclinics@gmail.com",
+        "telephone": "+92-321-6965630"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://elite-clinics.pages.dev/#website",
+        "url": "https://elite-clinics.pages.dev/",
+        "name": "Elite Clinics",
+        "publisher": { "@id": "https://elite-clinics.pages.dev/#organization" }
       },
       {
         "@type": "WebPage",
-        "@id": "https://eliteclinics.example/#webpage",
-        "url": "https://eliteclinics.example/",
-        "name": "Elite Clinics | Modern Dental Care in Faisalabad",
-        "isPartOf": { "@id": "https://eliteclinics.example/#website" },
-        "about": { "@id": "https://eliteclinics.example/#clinic" }
+        "@id": "https://elite-clinics.pages.dev/#webpage",
+        "url": "https://elite-clinics.pages.dev/",
+        "name": "Elite Clinics | Trusted Dentist & Dental Clinic in Faisalabad",
+        "isPartOf": { "@id": "https://elite-clinics.pages.dev/#website" },
+        "about": { "@id": "https://elite-clinics.pages.dev/#clinic" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where is Elite Clinics located?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Elite Clinics is located at Elite Clinics, Small D-Ground Near Punjab Bank, Faisalabad, Pakistan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the opening hours of Elite Clinics?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Elite Clinics operates during evening hours: Summer from 6:00 PM to 10:00 PM, and Winter from 6:30 PM to 9:30 PM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What dental services are available?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Elite Clinics provides 10+ dental services in Faisalabad including Wisdom-Tooth Extraction, Simple Extraction, Tooth Extraction, Root Canal Treatment, Teeth Scaling and Cleaning, Teeth Polishing, Dental Fillings, Braces and Orthodontic Treatment, Dental Veneers, Dental Crowns and Bridges, Full Denture, and Dental Implants."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I request an appointment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can request an appointment online through the Contact & Support page form, or reach us directly via WhatsApp at +92 321 696 5630 or by calling +92 322 622 1225."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I contact Elite Clinics through WhatsApp?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Click the floating WhatsApp chat icon at the bottom-right corner of any page or message +92 321 696 5630 to start a pre-filled WhatsApp inquiry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can international patients contact Elite Clinics?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Elite Clinics has experience caring for patients from abroad and welcomes international patient inquiries through the appointment form or WhatsApp to coordinate consultations during their visit to Faisalabad."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I get directions to the clinic?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Visit our Location & Hours page and click the Get Directions button to open Elite Clinics, Small D-Ground Near Punjab Bank, Faisalabad directly in Google Maps."
+            }
+          }
+        ]
       }
     ]
   }
@@ -91,7 +166,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand-lockup" aria-label="Elite Clinics Home">
-        <img class="brand-mark" src="assets/brand/logo-mark.png" alt="Elite Clinics tooth emblem" width="42" height="42">
+        <img class="brand-mark" src="assets/brand/logo-mark.webp" alt="Elite Clinics tooth emblem" width="42" height="42">
         <span class="brand-wordmark">
           <span class="brand-wordmark__title">
             <span class="brand-wordmark__elite">ELITE</span>
@@ -105,6 +180,7 @@
         <a class="nav-link" href="index.html" aria-current="page">Home</a>
         <a class="nav-link" href="services.html">Our Services</a>
         <a class="nav-link" href="consultants.html">Our Consultants</a>
+        <a class="nav-link" href="location.html">Location &amp; Hours</a>
         <a class="nav-link" href="contact.html">Contact &amp; Support</a>
       </nav>
 
@@ -142,6 +218,7 @@
         <a class="mobile-nav__link" href="index.html" aria-current="page">Home</a>
         <a class="mobile-nav__link" href="services.html">Our Services</a>
         <a class="mobile-nav__link" href="consultants.html">Our Consultants</a>
+        <a class="mobile-nav__link" href="location.html">Location &amp; Hours</a>
         <a class="mobile-nav__link" href="contact.html">Contact &amp; Support</a>
       </nav>
     </div>
@@ -171,7 +248,7 @@
             <span class="hero__title-tagline">Where Every Smile Finds Its Confidence.</span>
           </h1>
           <p class="hero__desc">
-            A commitment to make healthy and confident smiles by making every visit comfortable, personalized, and trustworthy.
+            A commitment to make healthy and confident smiles by making every visit comfortable, personalized, and trustworthy. Serving patients as a dedicated dental clinic in Faisalabad with modern clinical facilities and attentive care.
           </p>
           <div class="hero__actions">
             <a href="services.html" class="btn btn--primary">
@@ -187,18 +264,18 @@
             <img
               class="hero__img"
               src="assets/images/hero-clinic.webp"
-              alt="Serene modern dental treatment suite at Elite Clinics with warm cream interiors and natural light"
-              width="1200"
-              height="900"
+              srcset="assets/images/hero-clinic-sm.webp 480w, assets/images/hero-clinic.webp 720w"
+              sizes="(max-width: 640px) 92vw, 480px"
+              alt="Dental treatment chair and clean clinical environment inside Elite Clinics Faisalabad"
+              width="720"
+              height="1280"
               fetchpriority="high"
             >
           </div>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Elite+Clinics+Small+D-Ground+Near+Punjab+Bank+Faisalabad"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="location.html"
             class="hero__floating-card"
-            aria-label="Open Elite Clinics Small D-Ground Near Punjab Bank Faisalabad in Maps"
+            aria-label="View Elite Clinics location and hours in Faisalabad"
           >
             <div class="hero__floating-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -216,10 +293,10 @@
     <section class="section showcase-section" aria-labelledby="pillars-showcase-heading">
       <div class="container">
         <div class="section-header section-header--center reveal">
-          <span class="eyebrow">Trusted Dental Care</span>
+          <span class="eyebrow">Dentist in Faisalabad</span>
           <h2 class="section-title" id="pillars-showcase-heading">Experience, Comprehensive Services &amp; Global Patient Care</h2>
           <p class="section-lead">
-            Built on clinical credibility, specialized treatments, and welcoming care for both local families and patients travelling from abroad.
+            Built on clinical credibility, modern dental facilities, and welcoming care for both local families and international patients visiting Faisalabad.
           </p>
         </div>
 
@@ -255,9 +332,9 @@
             <div class="showcase-card__stat">
               <span data-count-to="10" data-suffix="+">10+</span> Services
             </div>
-            <h3 class="showcase-card__title">Comprehensive Dental Services</h3>
+            <h3 class="showcase-card__title">Dental Services in Faisalabad</h3>
             <p class="showcase-card__desc">
-              Explore our complete catalogue of 12 dental treatments—including implants, root canals, braces, veneers, dentures, scaling, polishing, and extractions.
+              Explore our complete catalogue of 12 dental treatments—including dental implants, teeth cleaning, root canals, braces, veneers, dentures, and extractions.
             </p>
             <span class="showcase-card__link">
               Browse All Services <span aria-hidden="true">→</span>
@@ -277,7 +354,7 @@
             </div>
             <h3 class="showcase-card__title">International Patients Dealing Experience</h3>
             <p class="showcase-card__desc">
-              Trusted experience caring for overseas visitors and international patients with clear communication, comfortable scheduling, and dependable clinical follow-through.
+              Trusted experience caring for overseas visitors and international patients with clear communication, coordinated appointments, and attentive clinical follow-through.
             </p>
             <span class="showcase-card__link">
               Coordinate Your Visit <span aria-hidden="true">→</span>
@@ -287,11 +364,11 @@
       </div>
     </section>
 
-    <!-- The Elite Difference (Animated Points Section — Photo Removed) -->
+    <!-- The Elite Difference (Animated Points Section) -->
     <section class="section section--beige" aria-labelledby="difference-heading">
       <div class="container difference-wrap">
         <div class="section-header section-header--center reveal">
-          <span class="eyebrow">Why Patients Trust Us</span>
+          <span class="eyebrow">Mission &amp; Patient Care Approach</span>
           <h2 class="section-title" id="difference-heading">THE ELITE DIFFERENCE</h2>
           <p class="section-lead">
             Quality dental care through modern facilities, professional expertise and a patient-first approach, a commitment to excellence and experience in caring for patients, including those from abroad—we strive to make every smile a reason to choose Elite Clinics.
@@ -304,7 +381,7 @@
             <div>
               <h3 class="diff-point__title">Quality Dental Care Through Modern Facilities</h3>
               <p class="diff-point__text">
-                Clean, contemporary treatment rooms and modern clinical equipment supporting accurate diagnostics and comfortable care.
+                Clean, hygienic treatment rooms and modern clinical equipment supporting accurate diagnostics, restorative care, and patient comfort.
               </p>
             </div>
           </li>
@@ -314,7 +391,7 @@
             <div>
               <h3 class="diff-point__title">Professional Expertise &amp; A Patient-First Approach</h3>
               <p class="diff-point__text">
-                Dedicated dental consultants delivering attentive, personalized consultations with clarity and gentle clinical technique.
+                Dedicated dental consultants delivering unhurried, personalized consultations with clear explanations and gentle clinical technique.
               </p>
             </div>
           </li>
@@ -324,7 +401,7 @@
             <div>
               <h3 class="diff-point__title">Commitment to Excellence &amp; International Patient Care</h3>
               <p class="diff-point__text">
-                Experienced in caring for patients from home and abroad, coordinating appointments smoothly during your stay in Faisalabad.
+                Experienced in caring for patients from home and abroad, helping coordinate appointments smoothly during your stay in Faisalabad.
               </p>
             </div>
           </li>
@@ -343,7 +420,92 @@
         <div class="hero__actions" style="justify-content: center; margin-top: 2.5rem;">
           <a href="services.html" class="btn btn--primary">Explore Services</a>
           <a href="consultants.html" class="btn btn--outline">Our Consultants</a>
-          <a href="contact.html" class="btn btn--soft">Contact &amp; Hours</a>
+          <a href="location.html" class="btn btn--soft">Location &amp; Hours</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- AEO Frequently Asked Questions -->
+    <section class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="eyebrow">Patient Information &amp; Answers</span>
+          <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
+          <p class="section-lead">
+            Clear answers regarding our clinic location in Faisalabad, evening hours, dental treatments, and how to book an appointment.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>
+              <span>Where is Elite Clinics located?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-item__answer">
+              Elite Clinics is located at <strong>Elite Clinics, Small D-Ground Near Punjab Bank, Faisalabad, Pakistan</strong>. You can view directions directly on our <a href="location.html" style="text-decoration:underline;font-weight:600;">Location &amp; Hours page</a>.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>What are the opening hours of Elite Clinics?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-item__answer">
+              Elite Clinics operates during evening hours: <strong>Summer: 6:00 PM – 10:00 PM</strong> and <strong>Winter: 6:30 PM – 9:30 PM</strong>.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>What dental services are available?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-item__answer">
+              We offer 12 dental services across five areas—Preventive and Hygiene, Restorative Dentistry, Cosmetic Dentistry, Orthodontics, and Oral Surgery—including Teeth Scaling and Cleaning, Teeth Polishing, Dental Fillings, Root Canal Treatment, Dental Crowns and Bridges, Dental Veneers, Full Denture, Dental Implants, Braces and Orthodontic Treatment, Simple Extraction, Tooth Extraction, and Wisdom-Tooth Extraction. Browse all details on <a href="services.html" style="text-decoration:underline;font-weight:600;">Our Services</a>.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>How can I request an appointment?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-item__answer">
+              Submit your inquiry anytime through our <a href="contact.html" style="text-decoration:underline;font-weight:600;">Contact &amp; Support</a> form, message us on WhatsApp at <a href="https://wa.me/923216965630?text=Hello%20Elite%20Clinics%2C%20I%20would%20like%20to%20inquire%20about%20a%20dental%20appointment.%20Please%20guide%20me." target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:600;">+92 321 696 5630</a>, or call <strong>+92 322 622 1225</strong>.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>How can I contact Elite Clinics through WhatsApp?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-item__answer">
+              Click the green WhatsApp icon at the bottom-right corner of any page to open WhatsApp directly with a pre-filled appointment inquiry message to <strong>+92 321 696 5630</strong>.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>Can international patients contact Elite Clinics?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-item__answer">
+              Yes. Elite Clinics has experience caring for patients from abroad. International patients can submit their travel dates and treatment needs on the <a href="contact.html" style="text-decoration:underline;font-weight:600;">Contact &amp; Support</a> page or via WhatsApp prior to visiting Faisalabad.
+            </p>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary>
+              <span>How can I get directions to the clinic?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-item__answer">
+              Open the <a href="location.html" style="text-decoration:underline;font-weight:600;">Location &amp; Hours</a> page and tap <strong>Get Directions</strong> to open Elite Clinics, Small D-Ground Near Punjab Bank, Faisalabad directly in Google Maps.
+            </p>
+          </details>
         </div>
       </div>
     </section>
@@ -355,7 +517,7 @@
       <div class="footer-grid">
         <div>
           <a href="index.html" class="brand-lockup" aria-label="Elite Clinics Home">
-            <img class="brand-mark" src="assets/brand/logo-dark.png" alt="Elite Clinics Logo" style="width: 220px; height: auto;" width="220" height="47" loading="lazy">
+            <img class="brand-mark" src="assets/brand/logo-dark.webp" alt="Elite Clinics Logo" style="width: 220px; height: auto;" width="220" height="47" loading="lazy">
           </a>
           <p style="margin-top: 1rem; font-size: 0.92rem; max-width: 34ch; color: rgba(250,247,242,0.78);">
             Quality dental care through modern facilities, professional expertise, and a calm, patient-first approach in Faisalabad.
@@ -368,6 +530,7 @@
             <li><a href="index.html">Home</a></li>
             <li><a href="services.html">Our Services</a></li>
             <li><a href="consultants.html">Our Consultants</a></li>
+            <li><a href="location.html">Location &amp; Hours</a></li>
             <li><a href="contact.html">Contact &amp; Support</a></li>
           </ul>
         </div>
@@ -400,6 +563,20 @@
       </div>
     </div>
   </footer>
+
+  <!-- Floating WhatsApp Chat Button -->
+  <a
+    href="https://wa.me/923216965630?text=Hello%20Elite%20Clinics%2C%20I%20would%20like%20to%20inquire%20about%20a%20dental%20appointment.%20Please%20guide%20me."
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with us on WhatsApp"
+  >
+    <svg width="26" height="26" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16 3C8.83 3 3 8.83 3 16c0 2.52.72 4.88 1.97 6.88L3.7 28.3l5.56-1.46A12.93 12.93 0 0 0 16 29c7.17 0 13-5.83 13-13S23.17 3 16 3zm0 23.62c-2.21 0-4.36-.63-6.21-1.82l-.44-.27-3.3.87.88-3.22-.29-.46A10.57 10.57 0 0 1 5.38 16C5.38 10.14 10.14 5.38 16 5.38S26.62 10.14 26.62 16 21.86 26.62 16 26.62zm5.82-7.95c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+    <span class="whatsapp-float__label">Chat on WhatsApp</span>
+  </a>
 
   <script src="assets/js/main.js" defer></script>
 </body>
