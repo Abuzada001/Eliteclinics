@@ -277,7 +277,7 @@
     const fragment = document.createDocumentFragment();
     SERVICES.forEach((service, index) => {
       const card = document.createElement("article");
-      card.className = "product-card";
+      card.className = index < 2 ? "product-card reveal is-visible" : "product-card reveal";
       card.dataset.category = service.categorySlug;
       card.dataset.serviceId = service.id;
 
@@ -315,6 +315,9 @@
     grid.innerHTML = "";
     grid.appendChild(fragment);
     grid.classList.add("is-ready");
+    if (typeof window.ELITE_REFRESH_REVEALS === "function") {
+      window.ELITE_REFRESH_REVEALS();
+    }
   }
 
   function renderDirectory() {

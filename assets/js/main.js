@@ -67,29 +67,29 @@
     });
   }
 
-  // 4. Mobile & desktop scroll-triggered reveals (never traps hidden elements)
-  const revealItems = Array.from(document.querySelectorAll(".reveal")).filter(
-    (el) => !el.closest(".hero")
-  );
-  if (revealItems.length > 0) {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 4. Mobile & desktop scroll-triggered reveals (supports dynamically rendered service cards too)
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const observedSet = new WeakSet();
+  let revealObserver = null;
+
+  const observeReveals = () => {
+    const items = Array.from(document.querySelectorAll(".reveal")).filter(
+      (el) => !el.closest(".hero") && !observedSet.has(el)
+    );
+    if (items.length === 0) return;
 
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      revealItems.forEach((el) => el.classList.add("is-visible"));
-    } else {
-      document.documentElement.classList.add("js-reveal-ready");
+      items.forEach((el) => {
+        el.classList.add("is-visible");
+        observedSet.add(el);
+      });
+      return;
+    }
 
-      const revealVisibleNow = () => {
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        revealItems.forEach((el) => {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= vh + 40) {
-            el.classList.add("is-visible");
-          }
-        });
-      };
+    document.documentElement.classList.add("js-reveal-ready");
 
-      const observer = new IntersectionObserver(
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
         (entries, obs) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -98,46 +98,56 @@
             }
           });
         },
-        { threshold: 0.01, rootMargin: "50px 0px 50px 0px" }
+        { threshold: 0.04, rootMargin: "40px 0px -10px 0px" }
       );
-
-      revealItems.forEach((el) => observer.observe(el));
-      revealVisibleNow();
-
-      // Safety sweep so scrolled/fast-navigated mobile elements never remain invisible
-      window.addEventListener("scroll", revealVisibleNow, { passive: true });
-      setTimeout(() => {
-        revealItems.forEach((el) => {
-          if (el.getBoundingClientRect().top <= (window.innerHeight || 900) + 120) {
-            el.classList.add("is-visible");
-          }
-        });
-      }, 900);
     }
+
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    items.forEach((el) => {
+      observedSet.add(el);
+      if (el.getBoundingClientRect().top <= vh + 20) {
+        el.classList.add("is-visible");
+      } else {
+        revealObserver.observe(el);
+      }
+    });
+  };
+
+  window.ELITE_REFRESH_REVEALS = observeReveals;
+  observeReveals();
+
+  if (!prefersReducedMotion) {
+    const revealVisibleOnScroll = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      document.querySelectorAll(".reveal:not(.is-visible)").forEach((el) => {
+        if (el.getBoundingClientRect().top <= vh + 30) {
+          el.classList.add("is-visible");
+        }
+      });
+    };
+    window.addEventListener("scroll", revealVisibleOnScroll, { passive: true });
+    window.addEventListener("resize", revealVisibleOnScroll, { passive: true });
   }
 
-  // 4b. Mobile touchscreen tap feedback animations (auto-clears cleanly)
+  // 4b. Mobile touchscreen tap feedback animations (pointerdown + touchstart)
   const interactiveSelector =
     ".brand-lockup, .brand-pill, .showcase-card, .diff-point, .consultant-card, .info-card, .product-card, .whatsapp-float";
-  const interactiveCards = document.querySelectorAll(interactiveSelector);
   let touchTimer = null;
 
-  if (interactiveCards.length > 0) {
-    interactiveCards.forEach((card) => {
-      card.addEventListener(
-        "touchstart",
-        () => {
-          if (touchTimer) clearTimeout(touchTimer);
-          interactiveCards.forEach((other) => {
-            if (other !== card) other.classList.remove("is-active-touch");
-          });
-          card.classList.add("is-active-touch");
-          touchTimer = setTimeout(() => card.classList.remove("is-active-touch"), 750);
-        },
-        { passive: true }
-      );
-    });
-  }
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      const target = event.target.closest(interactiveSelector);
+      if (!target) return;
+      if (touchTimer) clearTimeout(touchTimer);
+      document.querySelectorAll(interactiveSelector + ".is-active-touch").forEach((other) => {
+        if (other !== target) other.classList.remove("is-active-touch");
+      });
+      target.classList.add("is-active-touch");
+      touchTimer = setTimeout(() => target.classList.remove("is-active-touch"), 750);
+    },
+    { passive: true }
+  );
 
   // 5. Smooth count-up animation for key clinic figures (15+, 10+)
   const counters = document.querySelectorAll("[data-count-to]");
