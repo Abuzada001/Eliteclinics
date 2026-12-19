@@ -1,0 +1,162 @@
+/**
+ * ELITE CLINICS — Core Interactive & Motion Controller
+ * Lightweight vanilla JS: navigation drawer, scroll header, reveal animations.
+ */
+(function () {
+  "use strict";
+
+  // 1. Dynamic footer year
+  const yearEl = document.getElementById("current-year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // 2. Sticky header scroll state
+  const header = document.querySelector(".site-header");
+  if (header) {
+    const onScroll = () => {
+      header.classList.toggle("is-scrolled", window.scrollY > 12);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  // 3. Accessible mobile navigation drawer
+  const menuToggle = document.getElementById("menu-toggle");
+  const mobileNav = document.getElementById("mobile-nav");
+  const mobileBackdrop = document.getElementById("mobile-nav-backdrop");
+  const mobileClose = document.getElementById("mobile-nav-close");
+
+  if (menuToggle && mobileNav && mobileBackdrop) {
+    let lastFocused = null;
+
+    const openMenu = () => {
+      lastFocused = document.activeElement;
+      mobileNav.classList.add("is-open");
+      mobileBackdrop.classList.add("is-open");
+      mobileNav.setAttribute("aria-hidden", "false");
+      menuToggle.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+      if (mobileClose) mobileClose.focus();
+    };
+
+    const closeMenu = () => {
+      mobileNav.classList.remove("is-open");
+      mobileBackdrop.classList.remove("is-open");
+      mobileNav.setAttribute("aria-hidden", "true");
+      menuToggle.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+      if (lastFocused && typeof lastFocused.focus === "function") {
+        lastFocused.focus();
+      }
+    };
+
+    menuToggle.addEventListener("click", openMenu);
+    if (mobileClose) mobileClose.addEventListener("click", closeMenu);
+    mobileBackdrop.addEventListener("click", closeMenu);
+
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mobileNav.classList.contains("is-open")) {
+        closeMenu();
+      }
+    });
+  }
+
+  // 4. Scroll-triggered reveals respecting prefers-reduced-motion
+  const revealItems = document.querySelectorAll(".reveal");
+  if (revealItems.length > 0) {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      revealItems.forEach((el) => el.classList.add("is-visible"));
+    } else {
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.05, rootMargin: "0px 0px -10px 0px" }
+      );
+
+      revealItems.forEach((el) => observer.observe(el));
+    }
+  }
+
+  // 4b. Ensure interactive card & brand-name animations trigger cleanly on mobile touchscreens
+  const interactiveCards = document.querySelectorAll(
+    ".brand-lockup, .brand-pill, .showcase-card, .diff-point, .consultant-card, .info-card, .product-card"
+  );
+  if (interactiveCards.length > 0) {
+    interactiveCards.forEach((card) => {
+      card.addEventListener(
+        "touchstart",
+        () => {
+          interactiveCards.forEach((other) => {
+            if (other !== card) other.classList.remove("is-active-touch");
+          });
+          card.classList.add("is-active-touch");
+        },
+        { passive: true }
+      );
+    });
+
+    document.addEventListener(
+      "touchstart",
+      (event) => {
+        if (!event.target.closest(".brand-lockup, .brand-pill, .showcase-card, .diff-point, .consultant-card, .info-card, .product-card")) {
+          interactiveCards.forEach((c) => c.classList.remove("is-active-touch"));
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // 5. Smooth count-up animation for key clinic figures (15+, 10+)
+  const counters = document.querySelectorAll("[data-count-to]");
+  if (counters.length > 0) {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const animateCounter = (el) => {
+      const target = Number(el.getAttribute("data-count-to"));
+      const suffix = el.getAttribute("data-suffix") || "";
+      if (prefersReduced || Number.isNaN(target)) {
+        el.textContent = `${target}${suffix}`;
+        return;
+      }
+      const duration = 900;
+      const startTime = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const value = Math.round(eased * target);
+        el.textContent = `${value}${suffix}`;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    if (!("IntersectionObserver" in window) || prefersReduced) {
+      counters.forEach(animateCounter);
+    } else {
+      const counterObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+      counters.forEach((el) => counterObserver.observe(el));
+    }
+  }
+})();

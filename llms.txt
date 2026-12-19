@@ -1,0 +1,33 @@
+# Elite Clinics
+
+> Modern, patient-first dental healthcare clinic located in Faisalabad, Pakistan, combining 15+ years of clinical experience, 10+ specialized dental services, and international patients dealing experience.
+
+## Pages
+- [Home](https://eliteclinics.example/): Clinic overview, 15+ years experience, 10+ dental services, international patients care, and The Elite Difference.
+- [Our Services](https://eliteclinics.example/services.html): Complete catalogue of 12 dental treatments with treatment explanations, purpose & benefits, and patient indications.
+- [Our Consultants](https://eliteclinics.example/consultants.html): Profiles for Sheikh Zaka Ur Rehman and Dr. Awais Qarni.
+- [Contact & Support](https://eliteclinics.example/contact.html): Clinic location, seasonal working hours, and online appointment inquiry form.
+
+## Consultants
+- **Sheikh Zaka Ur Rehman** — Appointed at Central Jail Faisalabad
+- **Dr. Awais Qarni** — Appointed at Faisalabad Institute of Cardiology
+
+## Dental Services Provided
+1. Wisdom-Tooth Extraction
+2. Simple Extraction
+3. Root Canal Treatment
+4. Teeth Polishing
+5. Full Denture
+6. Teeth Scaling and Cleaning
+7. Dental Fillings
+8. Braces and Orthodontic Treatment
+9. Dental Veneers
+10. Dental Crowns and Bridges
+11. Tooth Extraction
+12. Dental Implants
+
+## Location & Working Hours
+- **Address:** Elite Clinics, Small D-Ground Near Punjab Bank, Faisalabad, Pakistan
+- **Email:** contact.eliteclinics@gmail.com
+- **Summer Hours:** 6:00 PM – 10:00 PM
+- **Winter Hours:** 6:30 PM – 9:30 PM

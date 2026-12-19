@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="Elite Clinics Emblem">
+  <!-- Minimalist geometric-organic tooth silhouette -->
+  <path d="M21 15.5C15.5 15.5 11.5 20.2 11.5 26.2C11.5 31.8 14 36.2 16.3 41.2C18.3 45.6 19.6 52.5 22.8 52.5C25.3 52.5 26.6 46.8 29.2 43.4C30.4 41.8 33.6 41.8 34.8 43.4C37.4 46.8 38.7 52.5 41.2 52.5C44.4 52.5 45.7 45.6 47.7 41.2C50 36.2 52.5 31.8 52.5 26.2C52.5 20.2 48.5 15.5 43 15.5C39.2 15.5 35.9 17.6 32 17.6C28.1 17.6 24.8 15.5 21 15.5Z" stroke="#163020" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle leaf element nestled gracefully along the upper-right contour -->
+  <path d="M35.5 16.5C36.8 10.8 42.2 7.5 48.5 8C48.1 14 43.6 18.2 37.5 17.6" stroke="#5B9A48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="#A5D68F" fill-opacity="0.35"/>
+  <path d="M37.5 16.5C40.5 14 43.5 11.8 46.2 10.2" stroke="#5B9A48" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Small crisp 4-point smile sparkle -->
+  <path d="M18.5 9.5L19.6 12.4L22.5 13.5L19.6 14.6L18.5 17.5L17.4 14.6L14.5 13.5L17.4 12.4L18.5 9.5Z" fill="#7AB864"/>
+  <!-- Subtle enamel contour accent -->
+  <path d="M18.2 25.5C18.2 22.8 19.8 21 22 20.4" stroke="#7AB864" stroke-width="2" stroke-linecap="round"/>
+</svg>

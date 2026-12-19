@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 68" width="320" height="68" fill="none" role="img" aria-label="Elite Clinics Logo">
+  <!-- Symbol -->
+  <g transform="translate(2, 2)">
+    <path d="M21 15.5C15.5 15.5 11.5 20.2 11.5 26.2C11.5 31.8 14 36.2 16.3 41.2C18.3 45.6 19.6 52.5 22.8 52.5C25.3 52.5 26.6 46.8 29.2 43.4C30.4 41.8 33.6 41.8 34.8 43.4C37.4 46.8 38.7 52.5 41.2 52.5C44.4 52.5 45.7 45.6 47.7 41.2C50 36.2 52.5 31.8 52.5 26.2C52.5 20.2 48.5 15.5 43 15.5C39.2 15.5 35.9 17.6 32 17.6C28.1 17.6 24.8 15.5 21 15.5Z" stroke="#163020" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M35.5 16.5C36.8 10.8 42.2 7.5 48.5 8C48.1 14 43.6 18.2 37.5 17.6" stroke="#4D7C3C" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="#9ED485" fill-opacity="0.38"/>
+    <path d="M37.5 16.5C40.5 14 43.5 11.8 46.2 10.2" stroke="#4D7C3C" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M18.5 9.5L19.6 12.4L22.5 13.5L19.6 14.6L18.5 17.5L17.4 14.6L14.5 13.5L17.4 12.4L18.5 9.5Z" fill="#6BA855"/>
+    <path d="M18.2 25.5C18.2 22.8 19.8 21 22 20.4" stroke="#6BA855" stroke-width="1.9" stroke-linecap="round"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="76" y="41" font-family="Georgia, 'Times New Roman', serif" font-size="23" font-weight="600" letter-spacing="3.2">
+    <tspan fill="#163020">ELITE </tspan><tspan fill="#4D7C3C">CLINICS</tspan>
+  </text>
+  <text x="77" y="54" font-family="'Segoe UI', Arial, sans-serif" font-size="8.5" font-weight="500" letter-spacing="2.8" fill="#5B7062">MODERN DENTAL CARE</text>
+</svg>
