@@ -6,12 +6,9 @@
   const loadingMessage = document.getElementById("review-loading");
   const emptyMessage = document.getElementById("review-empty");
   const loadError = document.getElementById("review-load-error");
-  const nameInput = document.getElementById("patient-name");
-  const namePermission = document.getElementById("name-public-permission");
   const treatmentSelect = document.getElementById("review-treatment");
   const reviewInput = document.getElementById("review-text");
   const ratingField = form.querySelector(".rating-field");
-  const publicPermission = document.getElementById("public-permission");
   const honeypotInput = document.getElementById("review-website");
   const submitButton = document.getElementById("review-submit-btn");
   const statusBox = document.getElementById("review-form-status");
@@ -26,16 +23,8 @@
 
   function validateForm() {
     let isValid = true;
-    const name = nameInput.value.trim();
     const review = reviewInput.value.trim();
     const rating = form.querySelector('input[name="rating"]:checked');
-
-    if (name.length > 100) {
-      setFieldError(nameInput, "patient-name-error", "Please keep your name to 100 characters or fewer.");
-      isValid = false;
-    } else {
-      setFieldError(nameInput, "patient-name-error", "");
-    }
 
     if (!rating) {
       setFieldError(ratingField, "rating-error", "Please select a rating from 1 to 5 stars.");
@@ -49,19 +38,6 @@
       isValid = false;
     } else {
       setFieldError(reviewInput, "review-text-error", "");
-    }
-
-    if (!publicPermission.checked) {
-      setFieldError(publicPermission, "public-permission-error", "Public-display permission is required to submit a review.");
-      isValid = false;
-    } else {
-      setFieldError(publicPermission, "public-permission-error", "");
-    }
-
-    if (namePermission.checked && !name) {
-      namePermission.checked = false;
-      setFieldError(namePermission, "name-public-permission-error", "Enter a name before giving permission to display it.");
-      isValid = false;
     }
 
     return isValid;
@@ -111,7 +87,7 @@
 
     const details = [];
     if (review.treatment) details.push(review.treatment);
-    details.push(review.patient_name || "Anonymous patient");
+    details.push("Anonymous patient");
     details.push(formatDate(review.submitted_at));
     card.append(makeTextElement("p", "review-card__meta", details.join(" · ")));
     return card;
@@ -130,7 +106,7 @@
         credentials: "same-origin",
         headers: { Accept: "application/json" }
       });
-      if (!response.ok) throw new Error("Approved reviews could not be loaded.");
+      if (!response.ok) throw new Error("Patient reviews could not be loaded.");
       const data = await response.json();
       if (!data || !Array.isArray(data.reviews)) {
         throw new Error("The review service returned an invalid response.");
@@ -146,7 +122,7 @@
     }
   }
 
-  [nameInput, treatmentSelect, reviewInput].forEach((field) => {
+  [treatmentSelect, reviewInput].forEach((field) => {
     field.addEventListener("input", () => {
       field.removeAttribute("aria-invalid");
       const error = document.getElementById(field.id + "-error");
@@ -159,20 +135,9 @@
     });
   });
 
-  nameInput.addEventListener("input", () => {
-    namePermission.disabled = !nameInput.value.trim();
-    if (namePermission.disabled) namePermission.checked = false;
-  });
-
   form.querySelectorAll('input[name="rating"]').forEach((rating) => {
     rating.addEventListener("change", () => setFieldError(ratingField, "rating-error", ""));
   });
-  publicPermission.addEventListener("change", () =>
-    setFieldError(publicPermission, "public-permission-error", "")
-  );
-  namePermission.addEventListener("change", () =>
-    setFieldError(namePermission, "name-public-permission-error", "")
-  );
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -193,12 +158,9 @@
 
     setLoadingState(true);
     const payload = {
-      patientName: nameInput.value.trim(),
-      namePublic: namePermission.checked,
       rating: Number(form.querySelector('input[name="rating"]:checked').value),
       treatment: treatmentSelect.value,
       reviewText: reviewInput.value.trim(),
-      publicConsent: publicPermission.checked,
       website: honeypotInput.value
     };
 
@@ -218,12 +180,7 @@
       }
 
       form.reset();
-      namePermission.disabled = true;
-      if (result.notificationSent) {
-        showFormStatus("success", "Thank you. Your review was saved as pending approval and is not publicly visible yet.");
-      } else {
-        showFormStatus("success", "Thank you. Your review was saved as pending approval and is not publicly visible yet. The clinic email notification could not be confirmed, but your review is safely stored.");
-      }
+      showFormStatus("success", "Thank you! Your review has been received and will be uploaded soon.");
     } catch (error) {
       showFormStatus("error", error.message);
     } finally {

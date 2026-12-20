@@ -17,7 +17,6 @@ export async function onRequestGet({ env }) {
   try {
     const result = await env.DB.prepare(
       `SELECT id,
-              CASE WHEN name_public = 1 THEN patient_name ELSE NULL END AS patient_name,
               rating,
               treatment,
               review_text,
@@ -68,13 +67,6 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ message: "If the submission was valid, it has been received." }, 202);
   }
 
-  const patientName = body.patientName === "" || body.patientName == null
-    ? null
-    : cleanText(body.patientName, 100);
-  if (body.patientName != null && body.patientName !== "" && !patientName) {
-    return jsonResponse({ error: "Enter a valid name up to 100 characters, or leave it blank." }, 400);
-  }
-
   const treatment = body.treatment === "" || body.treatment == null
     ? null
     : body.treatment;
@@ -91,20 +83,8 @@ export async function onRequestPost({ request, env }) {
   if (!reviewText || reviewText.length < 20) {
     return jsonResponse({ error: "Write a review between 20 and 2,000 characters." }, 400);
   }
-  if (body.publicConsent !== true) {
-    return jsonResponse({ error: "Public-display permission is required to submit a review." }, 400);
-  }
-  if (typeof body.namePublic !== "boolean") {
-    return jsonResponse({ error: "Confirm whether your name may be shown publicly." }, 400);
-  }
-  if (body.namePublic && !patientName) {
-    return jsonResponse({ error: "Enter a name before giving permission to display it." }, 400);
-  }
-
   const review = {
     id: crypto.randomUUID(),
-    patientName,
-    namePublic: body.namePublic,
     rating,
     treatment,
     reviewText,
@@ -115,12 +95,10 @@ export async function onRequestPost({ request, env }) {
     const result = await env.DB.prepare(
       `INSERT INTO patient_reviews
          (id, patient_name, name_public, rating, treatment, review_text, public_consent, status, submitted_at)
-       VALUES (?, ?, ?, ?, ?, ?, 1, 'pending', ?)`
+       VALUES (?, NULL, 0, ?, ?, ?, 1, 'pending', ?)`
     )
       .bind(
         review.id,
-        review.patientName,
-        review.namePublic ? 1 : 0,
         review.rating,
         review.treatment,
         review.reviewText,
@@ -161,7 +139,7 @@ export async function onRequestPost({ request, env }) {
 
   return jsonResponse(
     {
-      message: "Your review was saved for approval. It is not publicly visible yet.",
+      message: "Thank you! Your review has been received and will be uploaded soon.",
       notificationSent
     },
     201

@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Patient Reviews | Elite Clinics Dental Care in Faisalabad</title>
-  <meta name="description" content="Read approved patient reviews or submit feedback about dental treatment and care at Elite Clinics in Small D-Ground, Faisalabad. Reviews are published only with permission and clinic approval.">
+  <meta name="description" content="Read patient reviews or share feedback about dental treatment and care at Elite Clinics in Small D-Ground, Faisalabad. Reviews may be published anonymously.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://elite-clinics.pages.dev/reviews.html">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Elite Clinics">
   <meta property="og:title" content="Patient Reviews | Elite Clinics Faisalabad">
-  <meta property="og:description" content="Share feedback about your dental treatment and clinic experience at Elite Clinics in Faisalabad. Reviews are moderated before publication.">
+  <meta property="og:description" content="Share feedback about your dental treatment and clinic experience at Elite Clinics in Faisalabad. Submitted reviews may be published anonymously.">
   <meta property="og:url" content="https://elite-clinics.pages.dev/reviews.html">
   <meta property="og:image" content="https://elite-clinics.pages.dev/assets/images/hero-clinic.webp">
 
@@ -34,7 +34,7 @@
         "@id": "https://elite-clinics.pages.dev/reviews.html#webpage",
         "url": "https://elite-clinics.pages.dev/reviews.html",
         "name": "Patient Reviews | Elite Clinics Dental Care in Faisalabad",
-        "description": "Submit patient feedback for review by Elite Clinics in Faisalabad."
+        "description": "Share feedback about dental treatment at Elite Clinics in Faisalabad."
       },
       {
         "@type": "BreadcrumbList",
@@ -128,7 +128,7 @@
         <span class="eyebrow">Patient Feedback</span>
         <h1 class="page-hero__title">Patient Reviews for Elite Clinics</h1>
         <p class="page-hero__lead">
-          Share feedback about your dental treatment and experience at our Faisalabad clinic. Every review is checked by the clinic before it can appear here.
+          Share feedback about your dental treatment and experience at our Faisalabad clinic. Reviews are displayed anonymously.
         </p>
       </div>
     </section>
@@ -138,20 +138,18 @@
         <div class="section-header section-header--center reveal">
           <span class="eyebrow">Dental Care in Faisalabad</span>
           <h2 class="section-title" id="published-reviews-heading">Unverified Patient Reviews</h2>
-          <p class="section-lead">
-            These reviews were submitted by visitors and approved for public display by the clinic. They have not been independently verified as treatment records. Public display requires the patient's explicit permission.
-          </p>
+          <p class="section-lead">Read patient feedback about dental care at Elite Clinics. Published reviews appear anonymously.</p>
         </div>
-        <div class="review-loading reveal" id="review-loading" role="status">Loading approved patient reviews…</div>
+        <div class="review-loading reveal" id="review-loading" role="status">Loading patient reviews…</div>
         <div class="review-list" id="review-list" aria-live="polite"></div>
         <div class="review-empty reveal" id="review-empty" role="status" hidden>
           <span class="review-empty__icon" aria-hidden="true">“</span>
-          <h3>No patient reviews have been approved for publication yet</h3>
-          <p>Approved reviews with public-display permission will appear here. No sample testimonials or ratings are shown.</p>
+          <h3>No patient reviews are available yet</h3>
+          <p>Patient feedback may appear here anonymously. No sample testimonials or ratings are shown.</p>
           <a class="btn btn--soft" href="#review-form">Share Your Experience</a>
         </div>
         <div class="review-load-error" id="review-load-error" role="alert" hidden>
-          Approved reviews could not be loaded right now. Please try again later.
+          Patient reviews could not be loaded right now. Please try again later.
         </div>
       </div>
     </section>
@@ -162,7 +160,7 @@
           <span class="eyebrow">Your Feedback Matters</span>
           <h2 class="section-title" id="review-form-heading">Submit a Patient Review</h2>
           <p class="section-lead">
-            Tell us about your experience at Elite Clinics. Every new submission is stored privately as pending and appears publicly only after clinic approval.
+            Tell us about your experience at Elite Clinics.
           </p>
         </div>
 
@@ -174,13 +172,7 @@
             </div>
 
             <div class="form-grid form-grid--2">
-              <div class="form-field">
-                <label class="form-label" for="patient-name">Patient Name <span class="review-optional">(Optional)</span></label>
-                <input class="form-control" type="text" id="patient-name" name="Patient Name" maxlength="100" autocomplete="name" placeholder="Enter your name only if you wish">
-                <div class="field-error" id="patient-name-error" role="alert"></div>
-              </div>
-
-              <div class="form-field">
+              <div class="form-field form-field--full">
                 <label class="form-label" for="review-treatment">Dental Treatment Received <span class="review-optional">(Optional)</span></label>
                 <select class="form-control" id="review-treatment" name="treatment">
                   <option value="">Prefer not to specify</option>
@@ -235,29 +227,7 @@
               </div>
 
               <div class="form-field form-field--full">
-                <label class="consent-box" for="public-permission">
-                  <input type="checkbox" id="public-permission" name="publicConsent" value="yes" required>
-                  <span>
-                    <strong>Required public-display permission:</strong> I give Elite Clinics permission to display this review publicly if the clinic approves it. I understand the review is unverified and may be displayed without my name unless I separately consent below.
-                  </span>
-                </label>
-                <div class="field-error" id="public-permission-error" role="alert"></div>
-              </div>
-
-              <div class="form-field form-field--full">
-                <label class="consent-box" for="name-public-permission">
-                  <input type="checkbox" id="name-public-permission" name="namePublic" value="yes" disabled>
-                  <span>
-                    <strong>Optional name display permission:</strong> If I provided a name above, I permit Elite Clinics to display it with my approved review. Leave unchecked to display the review anonymously.
-                  </span>
-                </label>
-                <div class="field-error" id="name-public-permission-error" role="alert"></div>
-              </div>
-
-              <div class="form-field form-field--full">
-                <p class="review-privacy-note">
-                  Your review is stored in the clinic's Cloudflare database. A notification containing the review is sent to the clinic through its email provider. Only approved reviews with your public-display permission are shown here; your name is shown only if you separately permit it. Please do not include contact details or private health information you do not want shared.
-                </p>
+                <p class="review-privacy-note">By submitting, you understand Elite Clinics may publish your review publicly. Published reviews will appear anonymously.</p>
                 <button type="submit" class="btn btn--primary" id="review-submit-btn">Submit Review</button>
               </div>
             </div>

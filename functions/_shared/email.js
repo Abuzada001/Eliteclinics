@@ -6,18 +6,14 @@ export async function sendReviewNotification(env, review, dashboardUrl) {
     throw new Error("Brevo API key or verified sender is not configured.");
   }
 
-  const patientName = review.patientName || "Not provided";
   const treatment = review.treatment || "Not provided";
   const message = [
     "PENDING APPROVAL",
     "",
     "A new patient review was saved and is awaiting moderation. It is not publicly visible.",
     "",
-    `Patient name: ${patientName}`,
     `Star rating: ${review.rating} out of 5`,
     `Treatment/service: ${treatment}`,
-    `Public display consent: Yes`,
-    `Name display consent: ${review.namePublic ? "Yes" : "No"}`,
     `Submission date: ${review.submittedAt}`,
     "",
     "Review:",

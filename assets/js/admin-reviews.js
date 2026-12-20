@@ -106,7 +106,7 @@
     const heading = document.createElement("div");
     heading.className = "admin-review-card__heading";
     heading.append(
-      textElement("h2", "", review.patient_name || "Name not provided"),
+      textElement("h2", "", review.patient_name || "Anonymous submission"),
       textElement("span", "admin-review-status admin-review-status--" + review.status, review.status)
     );
     card.append(heading);
@@ -117,8 +117,6 @@
       ["Rating", `${review.rating} / 5`],
       ["Treatment", review.treatment || "Not provided"],
       ["Submitted", formatDate(review.submitted_at)],
-      ["Public-display consent", review.public_consent ? "Yes" : "No"],
-      ["Name-display consent", review.name_public ? "Yes" : "No"],
       ["Notification", review.notification_status || "Unknown"]
     ];
     details.forEach(([term, value]) => {

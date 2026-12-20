@@ -20,7 +20,7 @@ During testing, **FormSubmit** (`formsubmit.co`) timed out from this network (`H
 
 ## 2. Patient Review System
 
-The public review page uses the Pages Function APIs in `functions/` and the existing D1 database through the `DB` binding. New reviews are stored with `pending` status. Only an administrator can approve them, and the public API returns only approved reviews with public-display consent. Patient names are returned publicly only when the separate name-display permission was given. Every public review is labelled **Unverified Patient Review**.
+The public review page uses the Pages Function APIs in `functions/` and the existing D1 database through the `DB` binding. Reviews are submitted anonymously, and new reviews are stored with `pending` status. Only an administrator can approve them; the public API returns approved reviews without patient names. Every public review is labelled **Unverified Patient Review**.
 
 The separate dashboard is at `/admin/reviews.html`. Its API requires a password held as a Cloudflare secret and an expiring, HttpOnly, Secure session cookie. Do not share the password or dashboard session.
 
@@ -48,7 +48,7 @@ Each notification goes to `contact.eliteclinics@gmail.com`, includes the submitt
 
 ### Moderation and privacy
 
-Sign in at `/admin/reviews.html` to view Pending, Approved, Rejected, or All reviews. Approve and reject actions update the database immediately; approved, consented reviews appear the next time the public page loads, without editing HTML or publishing a new static review entry. Delete permanently removes a review. Visitors cannot use the admin APIs without a valid administrator session.
+Sign in at `/admin/reviews.html` to view Pending, Approved, Rejected, or All reviews. Approve and reject actions update the database immediately; approved reviews appear anonymously the next time the public page loads, without editing HTML or publishing a new static review entry. Delete permanently removes a review. Visitors cannot use the admin APIs without a valid administrator session.
 
 Do not approve content that was not reviewed for suitability. The system labels reviews unverified and does not add fabricated ratings or aggregate review schema. The clinic is responsible for handling review data and retention in line with its privacy obligations.
 
