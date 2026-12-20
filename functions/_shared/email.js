@@ -21,6 +21,8 @@ export async function sendReviewNotification(env, review, dashboardUrl) {
   const apiKey = typeof env?.BREVO_API_KEY === "string" ? env.BREVO_API_KEY.trim() : "";
   const senderEmail = typeof env?.BREVO_FROM_EMAIL === "string" ? env.BREVO_FROM_EMAIL.trim() : "";
 
+  console.info("apiKeyBound:", Boolean(apiKey));
+
   if (!apiKey) throw new ReviewNotificationError("BREVO_API_KEY_MISSING");
   if (!senderEmail) throw new ReviewNotificationError("BREVO_FROM_EMAIL_MISSING");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail)) {
