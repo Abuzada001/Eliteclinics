@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Review Administration | Elite Clinics</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/brand/favicon.png">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#admin-main">Skip to review administration</a>
+  <header class="admin-header">
+    <a href="../index.html" class="brand-lockup" aria-label="Elite Clinics Home">
+      <img class="brand-mark" src="../assets/brand/logo-mark.webp" alt="" width="42" height="42">
+      <span class="brand-wordmark">
+        <span class="brand-wordmark__title">
+          <span class="brand-wordmark__elite">ELITE</span>
+          <span class="brand-wordmark__clinics">CLINICS</span>
+        </span>
+        <span class="brand-wordmark__sub">Review Administration</span>
+      </span>
+    </a>
+    <a class="admin-public-link" href="../reviews.html">View public reviews</a>
+  </header>
+
+  <main class="admin-main" id="admin-main">
+    <section class="admin-card" id="admin-login" aria-labelledby="admin-login-title">
+      <span class="eyebrow">Private clinic access</span>
+      <h1 id="admin-login-title">Review Administration</h1>
+      <p class="admin-description">Sign in to review, approve, reject, or delete patient submissions.</p>
+      <form id="admin-login-form" class="form-grid">
+        <div class="form-field">
+          <label class="form-label" for="admin-password">Administrator password</label>
+          <input class="form-control" type="password" id="admin-password" name="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn--primary" id="admin-login-button" type="submit">Sign in</button>
+      </form>
+      <div class="form-status" id="admin-login-status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="admin-card" id="admin-dashboard" aria-labelledby="admin-dashboard-title" hidden>
+      <div class="admin-dashboard-heading">
+        <div>
+          <span class="eyebrow">Patient feedback</span>
+          <h1 id="admin-dashboard-title">Review moderation</h1>
+          <p class="admin-description">New submissions are private and marked pending. Only approved reviews with public-display consent are shown publicly.</p>
+        </div>
+        <button class="btn btn--outline btn--sm" id="admin-logout-button" type="button">Sign out</button>
+      </div>
+
+      <div class="admin-review-toolbar">
+        <label class="form-label" for="admin-status-filter">Show reviews</label>
+        <select class="form-control" id="admin-status-filter">
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+          <option value="all">All statuses</option>
+        </select>
+        <button class="btn btn--soft" id="admin-refresh-button" type="button">Refresh</button>
+      </div>
+      <div class="form-status" id="admin-dashboard-status" role="status" aria-live="polite"></div>
+      <div class="admin-review-list" id="admin-review-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="../assets/js/admin-reviews.js" defer></script>
+</body>
+</html>
