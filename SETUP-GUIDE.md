@@ -20,7 +20,7 @@ During testing, **FormSubmit** (`formsubmit.co`) timed out from this network (`H
 
 ## 2. Patient Review System
 
-The public review page uses the Pages Function APIs in `functions/` and the existing D1 database through the `DB` binding. Reviews are submitted anonymously, and new reviews are stored with `pending` status. Only an administrator can approve them; the public API returns approved reviews without patient names. Every public review is labelled **Unverified Patient Review**.
+The public review page uses the Pages Function APIs in `functions/` and the existing D1 database through the `DB` binding. Patients may optionally provide a name, which is stored for the clinic administrator; new reviews are stored with `pending` status. Only an administrator can approve them, and the public API always returns approved reviews anonymously. Every public review is labelled **Unverified Patient Review**.
 
 The separate dashboard is at `/admin/reviews.html`. Its API requires a password held as a Cloudflare secret and an expiring, HttpOnly, Secure session cookie. Do not share the password or dashboard session.
 

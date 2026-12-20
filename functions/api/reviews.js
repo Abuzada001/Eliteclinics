@@ -67,6 +67,12 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ message: "If the submission was valid, it has been received." }, 202);
   }
 
+  const hasPatientName = typeof body.patientName === "string" && body.patientName.trim().length > 0;
+  const patientName = hasPatientName ? cleanText(body.patientName, 100) : null;
+  if ((body.patientName != null && typeof body.patientName !== "string") || (hasPatientName && !patientName)) {
+    return jsonResponse({ error: "Enter a valid name up to 100 characters, or leave it blank." }, 400);
+  }
+
   const treatment = body.treatment === "" || body.treatment == null
     ? null
     : body.treatment;
@@ -85,6 +91,7 @@ export async function onRequestPost({ request, env }) {
   }
   const review = {
     id: crypto.randomUUID(),
+    patientName,
     rating,
     treatment,
     reviewText,
@@ -95,10 +102,11 @@ export async function onRequestPost({ request, env }) {
     const result = await env.DB.prepare(
       `INSERT INTO patient_reviews
          (id, patient_name, name_public, rating, treatment, review_text, public_consent, status, submitted_at)
-       VALUES (?, NULL, 0, ?, ?, ?, 1, 'pending', ?)`
+       VALUES (?, ?, 0, ?, ?, ?, 1, 'pending', ?)`
     )
       .bind(
         review.id,
+        review.patientName,
         review.rating,
         review.treatment,
         review.reviewText,

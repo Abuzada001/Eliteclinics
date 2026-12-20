@@ -6,6 +6,7 @@
   const loadingMessage = document.getElementById("review-loading");
   const emptyMessage = document.getElementById("review-empty");
   const loadError = document.getElementById("review-load-error");
+  const nameInput = document.getElementById("patient-name");
   const treatmentSelect = document.getElementById("review-treatment");
   const reviewInput = document.getElementById("review-text");
   const ratingField = form.querySelector(".rating-field");
@@ -23,8 +24,16 @@
 
   function validateForm() {
     let isValid = true;
+    const name = nameInput.value.trim();
     const review = reviewInput.value.trim();
     const rating = form.querySelector('input[name="rating"]:checked');
+
+    if (name.length > 100) {
+      setFieldError(nameInput, "patient-name-error", "Please keep your name to 100 characters or fewer.");
+      isValid = false;
+    } else {
+      setFieldError(nameInput, "patient-name-error", "");
+    }
 
     if (!rating) {
       setFieldError(ratingField, "rating-error", "Please select a rating from 1 to 5 stars.");
@@ -125,7 +134,7 @@
     }
   }
 
-  [treatmentSelect, reviewInput].forEach((field) => {
+  [nameInput, treatmentSelect, reviewInput].forEach((field) => {
     field.addEventListener("input", () => {
       field.removeAttribute("aria-invalid");
       const error = document.getElementById(field.id + "-error");
@@ -161,6 +170,7 @@
 
     setLoadingState(true);
     const payload = {
+      patientName: nameInput.value.trim(),
       rating: Number(form.querySelector('input[name="rating"]:checked').value),
       treatment: treatmentSelect.value,
       reviewText: reviewInput.value.trim(),

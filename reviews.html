@@ -266,7 +266,13 @@
             </div>
 
             <div class="form-grid form-grid--2">
-              <div class="form-field form-field--full">
+              <div class="form-field">
+                <label class="form-label" for="patient-name">Patient Name <span class="review-optional">(Optional)</span></label>
+                <input class="form-control" type="text" id="patient-name" name="patientName" maxlength="100" autocomplete="name" placeholder="Enter your name">
+                <div class="field-error" id="patient-name-error" role="alert"></div>
+              </div>
+
+              <div class="form-field">
                 <label class="form-label" for="review-treatment">Dental Treatment Received <span class="review-optional">(Optional)</span></label>
                 <select class="form-control" id="review-treatment" name="treatment">
                   <option value="">Prefer not to specify</option>
