@@ -2253,7 +2253,15 @@ ul, ol {
   box-shadow: var(--shadow-md);
 }
 
+.review-card__name {
+  margin: 0;
+  color: var(--forest-dark);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
 .review-card__rating {
+  margin-top: 0.55rem;
   color: var(--accent-sage-dark);
   letter-spacing: 0.12em;
 }
@@ -2268,6 +2276,12 @@ ul, ol {
   color: var(--text-muted);
   font-size: 0.84rem;
   font-weight: 600;
+}
+
+.review-card__date {
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.84rem;
 }
 
 .review-card__badge {

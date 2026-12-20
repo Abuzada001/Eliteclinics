@@ -86,6 +86,11 @@
     const card = document.createElement("article");
     card.className = "review-card reveal";
 
+    const patientName = typeof review.patient_name === "string" && review.patient_name.trim()
+      ? review.patient_name
+      : "A Valued Patient";
+    card.append(makeTextElement("h3", "review-card__name", patientName));
+
     const rating = document.createElement("p");
     rating.className = "review-card__rating";
     rating.setAttribute("aria-label", `${review.rating} out of 5 stars`);
@@ -93,14 +98,10 @@
     card.append(rating);
     card.append(makeTextElement("p", "review-card__text", review.review_text));
 
-    const details = [];
-    if (review.treatment) details.push(review.treatment);
-    const patientName = typeof review.patient_name === "string" && review.patient_name.trim()
-      ? review.patient_name
-      : "A Valued Patient";
-    details.push(patientName);
-    details.push(formatDate(review.submitted_at));
-    card.append(makeTextElement("p", "review-card__meta", details.join(" · ")));
+    if (review.treatment) {
+      card.append(makeTextElement("p", "review-card__meta", review.treatment));
+    }
+    card.append(makeTextElement("p", "review-card__date", formatDate(review.submitted_at)));
     return card;
   }
 
