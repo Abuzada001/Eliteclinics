@@ -7,7 +7,10 @@ import {
   sameOriginRequest,
   takeRateLimit
 } from "../_shared/reviews.js";
-import { sendReviewNotification } from "../_shared/email.js";
+import {
+  ReviewNotificationError,
+  sendReviewNotification
+} from "../_shared/email.js";
 
 export async function onRequestGet({ env }) {
   if (!hasDatabase(env)) {
@@ -123,27 +126,43 @@ export async function onRequestPost({ request, env }) {
   }
 
   let notificationSent = false;
+  let notificationErrorCode = null;
   try {
     const dashboardUrl = new URL("/admin/reviews.html", request.url).href;
     await sendReviewNotification(env, review, dashboardUrl);
-    const result = await env.DB.prepare(
-      "UPDATE patient_reviews SET notification_status = 'sent', notification_sent_at = ? WHERE id = ?"
-    )
-      .bind(new Date().toISOString(), review.id)
-      .run();
-    if (!result.success) throw new Error("D1 did not confirm notification status.");
     notificationSent = true;
   } catch (error) {
-    console.error("Review saved, but its email notification was not confirmed.", error);
+    notificationErrorCode = error instanceof ReviewNotificationError
+      ? error.code
+      : "BREVO_NOTIFICATION_FAILED";
+    console.error("Review notification delivery failed.", { code: notificationErrorCode });
+  }
+
+  if (notificationSent) {
+    try {
+      const result = await env.DB.prepare(
+        "UPDATE patient_reviews SET notification_status = 'sent', notification_sent_at = ?, notification_error = NULL WHERE id = ?"
+      )
+        .bind(new Date().toISOString(), review.id)
+        .run();
+      if (!result.success) throw new Error("D1 did not confirm notification status.");
+    } catch {
+      console.error("Brevo accepted the review notification, but D1 status was not updated.", {
+        code: "D1_NOTIFICATION_STATUS_UPDATE_FAILED"
+      });
+    }
+  } else {
     try {
       const result = await env.DB.prepare(
         "UPDATE patient_reviews SET notification_status = 'failed', notification_error = ? WHERE id = ?"
       )
-        .bind("Email delivery failed or was not configured.", review.id)
+        .bind(notificationErrorCode, review.id)
         .run();
       if (!result.success) throw new Error("D1 did not confirm the failed notification status.");
-    } catch (updateError) {
-      console.error("Could not record the review notification failure.", updateError);
+    } catch {
+      console.error("Could not record the review notification failure.", {
+        code: "D1_NOTIFICATION_FAILURE_RECORD_FAILED"
+      });
     }
   }
 
