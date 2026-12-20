@@ -4,8 +4,7 @@ import {
   hasDatabase,
   jsonResponse,
   readJson,
-  sameOriginRequest,
-  takeRateLimit
+  sameOriginRequest
 } from "../_shared/reviews.js";
 import {
   ReviewNotificationError,
@@ -50,17 +49,6 @@ export async function onRequestPost({ request, env }) {
   }
   if (!request.headers.get("Content-Type")?.toLowerCase().startsWith("application/json")) {
     return jsonResponse({ error: "Submit the review using the website form." }, 415);
-  }
-
-  let allowed;
-  try {
-    allowed = await takeRateLimit(env, request, "review-submit", 5, 24 * 60 * 60 * 1000);
-  } catch (error) {
-    console.error("Patient review rate limiting is unavailable.", error);
-    return jsonResponse({ error: "Review submissions are temporarily unavailable." }, 503);
-  }
-  if (!allowed) {
-    return jsonResponse({ error: "Please wait before submitting another review." }, 429);
   }
 
   const parsed = await readJson(request);
