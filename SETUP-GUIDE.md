@@ -34,7 +34,7 @@ The separate dashboard is at `/admin/reviews.html`. Its API requires a password 
    ```
    This executes the migration against the named existing database; it does not create one. Do not run it against a different database.
 4. Add the following settings to the **Pages project**, in both Production and Preview if used. Use **Secrets** for the three sensitive values:
-   - `ADMIN_PASSWORD` — a unique administrator password with at least 16 characters; use a long random passphrase.
+   - `ADMIN_PASSWORD` — an administrator password of 8–10 characters containing at least one uppercase letter, one lowercase letter, one number, and one special character.
    - `RATE_LIMIT_SECRET` — a randomly generated secret with at least 32 characters, used to hash visitor IPs for rate limiting.
    - `BREVO_API_KEY` — the API key from the Brevo account.
    - `BREVO_FROM_EMAIL` — a sender address that has been verified in Brevo (a non-secret text variable).

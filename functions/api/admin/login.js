@@ -9,6 +9,8 @@ import {
   takeRateLimit
 } from "../../_shared/reviews.js";
 
+const ADMIN_PASSWORD_PATTERN = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{8,10}$/;
+
 async function passwordMatches(candidate, expected) {
   const encoder = new TextEncoder();
   const [candidateHash, expectedHash] = await Promise.all([
@@ -34,8 +36,8 @@ export async function onRequestPost({ request, env }) {
   if (!request.headers.get("Content-Type")?.toLowerCase().startsWith("application/json")) {
     return jsonResponse({ error: "Submit the sign-in form using the website." }, 415);
   }
-  if (typeof env.ADMIN_PASSWORD !== "string" || env.ADMIN_PASSWORD.length < 16) {
-    console.error("ADMIN_PASSWORD must be configured as a secret of at least 16 characters.");
+  if (typeof env.ADMIN_PASSWORD !== "string" || !ADMIN_PASSWORD_PATTERN.test(env.ADMIN_PASSWORD)) {
+    console.error("ADMIN_PASSWORD must be configured as a secret meeting the 8–10 character password requirements.");
     return jsonResponse({ error: "Administrator sign-in is not configured." }, 503);
   }
 
@@ -52,7 +54,7 @@ export async function onRequestPost({ request, env }) {
 
   const parsed = await readJson(request, 2048);
   if (!parsed.ok) return jsonResponse({ error: parsed.error }, parsed.status);
-  if (typeof parsed.body.password !== "string" || parsed.body.password.length > 1024) {
+  if (typeof parsed.body.password !== "string" || !ADMIN_PASSWORD_PATTERN.test(parsed.body.password)) {
     return jsonResponse({ error: "The password is incorrect." }, 401);
   }
 
