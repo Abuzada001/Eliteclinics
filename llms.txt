@@ -7,7 +7,7 @@
 - [Our Services](https://elite-clinics.pages.dev/services.html): Complete catalogue of 12 dental treatments with treatment explanations, purpose & benefits, and patient indications.
 - [Our Consultants](https://elite-clinics.pages.dev/consultants.html): Profiles for Sheikh Zaka Ur Rehman and Dr. Awais Qarni.
 - [Location & Hours](https://elite-clinics.pages.dev/location.html): Full clinic address, Google Maps directions link, seasonal opening hours, and phone/WhatsApp/email contacts.
-- [Patient Reviews](https://elite-clinics.pages.dev/reviews.html): Patient feedback submission and reviews that may be published anonymously.
+- [Patient Reviews](https://elite-clinics.pages.dev/reviews.html): Patient feedback submission and approved reviews that may display the submitted patient name when provided.
 - [Contact & Support](https://elite-clinics.pages.dev/contact.html): Online appointment inquiry form routed to contact.eliteclinics@gmail.com.
 
 ## Consultants

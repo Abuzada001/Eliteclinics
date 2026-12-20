@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Patient Reviews | Elite Clinics Dental Care in Faisalabad</title>
-  <meta name="description" content="Read patient reviews or share feedback about dental treatment and care at Elite Clinics in Small D-Ground, Faisalabad. Reviews may be published anonymously.">
+  <meta name="description" content="Read patient reviews or share feedback about dental treatment and care at Elite Clinics in Small D-Ground, Faisalabad. Names appear with published reviews if provided.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://elite-clinics.pages.dev/reviews.html">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Elite Clinics">
   <meta property="og:title" content="Patient Reviews | Elite Clinics Faisalabad">
-  <meta property="og:description" content="Share feedback about your dental treatment and clinic experience at Elite Clinics in Faisalabad. Submitted reviews may be published anonymously.">
+  <meta property="og:description" content="Share feedback about your dental treatment and clinic experience at Elite Clinics in Faisalabad. Names appear with published reviews if provided.">
   <meta property="og:url" content="https://elite-clinics.pages.dev/reviews.html">
   <meta property="og:image" content="https://elite-clinics.pages.dev/assets/images/hero-clinic.webp">
 
@@ -222,7 +222,7 @@
         <h2 class="reviews-clinic-title">Patient Reviews for Elite Clinics</h2>
         <h3 class="reviews-intro-heading">Your Experience Matters to Us</h3>
         <p class="reviews-intro-copy">
-          We'd love to hear about your dental care experience. Share your feedback and help us make every smile better. All published reviews are displayed anonymously.
+          We'd love to hear about your dental care experience. Share your feedback and help us make every smile better. Names appear with published reviews if provided.
         </p>
       </div>
     </section>
@@ -232,14 +232,14 @@
         <div class="section-header section-header--center reveal">
           <span class="eyebrow">Dental Care in Faisalabad</span>
           <h2 class="section-title" id="published-reviews-heading">Patient Stories &amp; Experiences</h2>
-          <p class="section-lead">Read patient feedback about dental care at Elite Clinics. Published reviews appear anonymously.</p>
+          <p class="section-lead">Read patient feedback about dental care at Elite Clinics. Names appear with published reviews if provided.</p>
         </div>
         <div class="review-loading reveal" id="review-loading" role="status">Loading patient reviews…</div>
         <div class="review-list" id="review-list" aria-live="polite"></div>
         <div class="review-empty reveal" id="review-empty" role="status" hidden>
           <span class="review-empty__icon" aria-hidden="true">“</span>
           <h3>No patient reviews are available yet</h3>
-          <p>Patient feedback may appear here anonymously. No sample testimonials or ratings are shown.</p>
+          <p>Patient feedback may appear here after it is approved. No sample testimonials or ratings are shown.</p>
           <a class="btn btn--soft" href="#review-form">Share Your Experience</a>
         </div>
         <div class="review-load-error" id="review-load-error" role="alert" hidden>
@@ -268,7 +268,8 @@
             <div class="form-grid form-grid--2">
               <div class="form-field">
                 <label class="form-label" for="patient-name">Patient Name <span class="review-optional">(Optional)</span></label>
-                <input class="form-control" type="text" id="patient-name" name="patientName" maxlength="100" autocomplete="name" placeholder="Enter your name">
+                <input class="form-control" type="text" id="patient-name" name="patientName" maxlength="100" autocomplete="name" placeholder="Enter your name" aria-describedby="patient-name-note">
+                <small class="review-optional" id="patient-name-note">Your name will appear with your published review if provided.</small>
                 <div class="field-error" id="patient-name-error" role="alert"></div>
               </div>
 
@@ -327,7 +328,7 @@
               </div>
 
               <div class="form-field form-field--full">
-                <p class="review-privacy-note">By submitting, you understand Elite Clinics may publish your review publicly. Published reviews will appear anonymously.</p>
+                <p class="review-privacy-note">By submitting, you understand Elite Clinics may publish your review publicly.</p>
                 <button type="submit" class="btn btn--primary" id="review-submit-btn">Submit Review</button>
               </div>
             </div>

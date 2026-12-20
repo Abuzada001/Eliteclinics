@@ -17,6 +17,7 @@ export async function onRequestGet({ env }) {
   try {
     const result = await env.DB.prepare(
       `SELECT id,
+              CASE WHEN name_public = 1 THEN patient_name ELSE NULL END AS patient_name,
               rating,
               treatment,
               review_text,
@@ -102,11 +103,12 @@ export async function onRequestPost({ request, env }) {
     const result = await env.DB.prepare(
       `INSERT INTO patient_reviews
          (id, patient_name, name_public, rating, treatment, review_text, public_consent, status, submitted_at)
-       VALUES (?, ?, 0, ?, ?, ?, 1, 'pending', ?)`
+       VALUES (?, ?, ?, ?, ?, ?, 1, 'pending', ?)`
     )
       .bind(
         review.id,
         review.patientName,
+        review.patientName ? 1 : 0,
         review.rating,
         review.treatment,
         review.reviewText,

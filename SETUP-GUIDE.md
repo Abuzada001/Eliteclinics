@@ -20,7 +20,7 @@ During testing, **FormSubmit** (`formsubmit.co`) timed out from this network (`H
 
 ## 2. Patient Review System
 
-The public review page uses the Pages Function APIs in `functions/` and the existing D1 database through the `DB` binding. Patients may optionally provide a name, which is stored for the clinic administrator; new reviews are stored with `pending` status. Only an administrator can approve them, and the public API always returns approved reviews anonymously. Every public review is labelled **Unverified Patient Review**.
+The public review page uses the Pages Function APIs in `functions/` and the existing D1 database through the `DB` binding. Patients may optionally provide a name; new reviews remain `pending` until approved by an administrator. A provided name is returned publicly only when the submission recorded name-display consent (`name_public = 1`). Reviews without a displayable name appear as **A Valued Patient**. Names submitted before this notice was added remain private.
 
 The separate dashboard is at `/admin/reviews.html`. Its API requires a password held as a Cloudflare secret and an expiring, HttpOnly, Secure session cookie. Do not share the password or dashboard session.
 
@@ -48,9 +48,9 @@ Each notification goes to `contact.eliteclinics@gmail.com`, includes the submitt
 
 ### Moderation and privacy
 
-Sign in at `/admin/reviews.html` to view Pending, Approved, Rejected, or All reviews. Approve and reject actions update the database immediately; approved reviews appear anonymously the next time the public page loads, without editing HTML or publishing a new static review entry. Delete permanently removes a review. Visitors cannot use the admin APIs without a valid administrator session.
+Sign in at `/admin/reviews.html` to view Pending, Approved, Rejected, or All reviews. Approve and reject actions update the database immediately; approved reviews appear on the public page the next time it loads, without editing HTML or publishing a new static review entry. A patient's name appears only when name-display consent was recorded; otherwise the card uses **A Valued Patient**. Delete permanently removes a review. Visitors cannot use the admin APIs without a valid administrator session.
 
-Do not approve content that was not reviewed for suitability. The system labels reviews unverified and does not add fabricated ratings or aggregate review schema. The clinic is responsible for handling review data and retention in line with its privacy obligations.
+Do not approve content that was not reviewed for suitability. The system does not add fabricated ratings or aggregate review counts. The clinic is responsible for handling review data and retention in line with its privacy obligations.
 
 ---
 

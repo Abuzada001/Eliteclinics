@@ -85,7 +85,6 @@
   function renderReview(review) {
     const card = document.createElement("article");
     card.className = "review-card reveal";
-    card.append(makeTextElement("span", "review-card__badge", "Unverified patient review"));
 
     const rating = document.createElement("p");
     rating.className = "review-card__rating";
@@ -96,7 +95,10 @@
 
     const details = [];
     if (review.treatment) details.push(review.treatment);
-    details.push("Anonymous patient");
+    const patientName = typeof review.patient_name === "string" && review.patient_name.trim()
+      ? review.patient_name
+      : "A Valued Patient";
+    details.push(patientName);
     details.push(formatDate(review.submitted_at));
     card.append(makeTextElement("p", "review-card__meta", details.join(" · ")));
     return card;

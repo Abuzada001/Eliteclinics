@@ -106,7 +106,7 @@
     const heading = document.createElement("div");
     heading.className = "admin-review-card__heading";
     heading.append(
-      textElement("h2", "", review.patient_name || "Anonymous submission"),
+      textElement("h2", "", review.patient_name || "A Valued Patient"),
       textElement("span", "admin-review-status admin-review-status--" + review.status, review.status)
     );
     card.append(heading);
