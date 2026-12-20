@@ -75,7 +75,7 @@
 
   function renderReview(review) {
     const card = document.createElement("article");
-    card.className = "review-card reveal is-visible";
+    card.className = "review-card reveal";
     card.append(makeTextElement("span", "review-card__badge", "Unverified patient review"));
 
     const rating = document.createElement("p");
@@ -113,6 +113,9 @@
       }
 
       data.reviews.forEach((review) => reviewList.append(renderReview(review)));
+      if (typeof window.ELITE_REFRESH_REVEALS === "function") {
+        window.ELITE_REFRESH_REVEALS();
+      }
       emptyMessage.hidden = data.reviews.length > 0;
     } catch (error) {
       console.error("Could not display approved patient reviews.", error);

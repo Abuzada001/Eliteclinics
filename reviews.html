@@ -24,6 +24,99 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"></noscript>
 
   <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    @keyframes reviews-fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reviews-page .page-hero__title {
+      margin-top: 0.75rem;
+      font-size: clamp(2.75rem, 7.5vw, 4.6rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      animation: reviews-fade-up 600ms var(--ease-out) both;
+    }
+
+    .reviews-page .reviews-clinic-title {
+      margin-top: 0.8rem;
+      color: var(--accent-sage-dark);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      animation: reviews-fade-up 560ms var(--ease-out) 90ms both;
+    }
+
+    .reviews-page .reviews-intro-heading {
+      margin-top: 1.5rem;
+      color: #111111;
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      animation: reviews-fade-up 560ms var(--ease-out) 170ms both;
+    }
+
+    .reviews-page .reviews-intro-copy {
+      max-width: 720px;
+      margin-top: 0.65rem;
+      color: #191919;
+      font-size: clamp(1rem, 1.6vw, 1.08rem);
+      line-height: 1.75;
+      animation: reviews-fade-up 620ms var(--ease-out) 250ms both;
+    }
+
+    .reviews-page .section-header--center {
+      max-width: 880px;
+    }
+
+    .reviews-page .review-card.reveal.is-visible:hover {
+      transform: translateY(-4px) scale(1);
+      box-shadow: var(--shadow-md);
+    }
+
+    .reviews-page .btn {
+      transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+    }
+
+    .reviews-page .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reviews-page .form-control {
+      transition: border-color 320ms var(--ease-out), box-shadow 320ms var(--ease-out), background-color 320ms var(--ease-out);
+    }
+
+    .reviews-page #review-submit-btn {
+      transition: transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out), opacity 320ms var(--ease-out);
+    }
+
+    .reviews-page #review-form-status.is-visible {
+      animation: reviews-fade-up 480ms var(--ease-out) both;
+    }
+
+    .reviews-page #review-form {
+      scroll-margin-top: calc(var(--header-height) + 1.5rem);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reviews-page .page-hero__title,
+      .reviews-page .reviews-clinic-title,
+      .reviews-page .reviews-intro-heading,
+      .reviews-page .reviews-intro-copy,
+      .reviews-page #review-form-status.is-visible {
+        animation: none;
+      }
+
+      .reviews-page .review-card.reveal.is-visible:hover,
+      .reviews-page .btn:hover,
+      .reviews-page .btn:active {
+        transform: none;
+      }
+    }
+  </style>
 
   <script type="application/ld+json">
   {
@@ -47,7 +140,7 @@
   }
   </script>
 </head>
-<body>
+<body class="reviews-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
@@ -125,10 +218,10 @@
           <span class="breadcrumb__sep" aria-hidden="true">/</span>
           <span aria-current="page">Patient Reviews</span>
         </nav>
-        <span class="eyebrow">Patient Feedback</span>
-        <h1 class="page-hero__title">Patient Reviews for Elite Clinics</h1>
-        <p class="page-hero__lead">
-          <strong>Your Experience Matters to Us</strong><br>
+        <h1 class="page-hero__title">Patient Feedback</h1>
+        <h2 class="reviews-clinic-title">Patient Reviews for Elite Clinics</h2>
+        <h3 class="reviews-intro-heading">Your Experience Matters to Us</h3>
+        <p class="reviews-intro-copy">
           We'd love to hear about your dental care experience. Share your feedback and help us make every smile better. All published reviews are displayed anonymously.
         </p>
       </div>
@@ -138,7 +231,7 @@
       <div class="container">
         <div class="section-header section-header--center reveal">
           <span class="eyebrow">Dental Care in Faisalabad</span>
-          <h2 class="section-title" id="published-reviews-heading">Unverified Patient Reviews</h2>
+          <h2 class="section-title" id="published-reviews-heading">Patient Stories &amp; Experiences</h2>
           <p class="section-lead">Read patient feedback about dental care at Elite Clinics. Published reviews appear anonymously.</p>
         </div>
         <div class="review-loading reveal" id="review-loading" role="status">Loading patient reviews…</div>
