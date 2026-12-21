@@ -1,20 +1,16 @@
 /**
  * ELITE CLINICS — Appointment & Customer Support Form Handler
- * Sends inquiries to contact.eliteclinics@gmail.com via FormSubmit
+ * Sends appointment inquiries through the configured Formspree form
  * with validation, duplicate-submission lock, loading indicator, and pre-fill.
  */
 (function () {
   "use strict";
 
   const RECIPIENT_EMAIL = "contact.eliteclinics@gmail.com";
-  // Recommended: Paste your free Formspree endpoint URL for contact.eliteclinics@gmail.com
-  // (e.g., "https://formspree.io/f/yourFormId"). Leave empty to use FormSubmit fallback.
-  const FORMSPREE_ENDPOINT = "";
-  const FORMSUBMIT_AJAX_ENDPOINT = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
-  const SUBMIT_ENDPOINT = FORMSPREE_ENDPOINT || FORMSUBMIT_AJAX_ENDPOINT;
 
   const form = document.getElementById("appointment-form");
   if (!form) return;
+  const SUBMIT_ENDPOINT = form.action;
 
   const fullNameInput = document.getElementById("full-name");
   const ageInput = document.getElementById("patient-age");
@@ -179,66 +175,50 @@
     }
 
     setLoadingState(true);
+    showStatus("pending", "Your appointment request is being sent securely. Please wait.");
 
-    const payload = {
-      "Full Name": fullNameInput.value.trim(),
-      Age: ageInput.value.trim(),
-      "Phone Number": phoneInput.value.trim(),
-      "Email Address": emailVal || "Not provided",
-      "Dental Service Required": serviceSelect.value,
-      "Message or Description": messageInput.value.trim(),
-      _subject: `New Elite Clinics Inquiry: ${serviceSelect.value} — ${fullNameInput.value.trim()}`,
-      _template: "table"
-    };
-    if (emailVal) payload._replyto = emailVal;
+    const formData = new URLSearchParams(new FormData(form));
+    formData.set("_subject", `New Elite Clinics Appointment Request — ${fullNameInput.value.trim()}`);
+    formData.set("privacyConsent", "granted");
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 6500);
+    const timeoutId = setTimeout(() => controller.abort(), 20000);
 
     try {
       const response = await fetch(SUBMIT_ENDPOINT, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify(payload),
+        headers: { Accept: "application/json" },
+        body: formData,
         signal: controller.signal
       });
 
-      const data = await response.json().catch(() => ({}));
-      const isFormspreeOk = Boolean(FORMSPREE_ENDPOINT) && response.ok;
-      const isFormSubmitOk = response.ok && (data.success === "true" || data.success === true);
+      let data = null;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
 
-      if (isFormspreeOk || isFormSubmitOk) {
+      if (response.ok && data && data.ok === true) {
         form.reset();
         showStatus(
           "success",
-          `<strong>Thank you, ${payload["Full Name"]}.</strong> Your appointment inquiry for <strong>${payload["Dental Service Required"]}</strong> has been delivered to <strong>${RECIPIENT_EMAIL}</strong>. Our team at Elite Clinics will review your message and respond shortly.`
+          "Thank you! Your appointment request has been submitted successfully. Our team will contact you shortly to confirm your appointment."
         );
       } else {
-        const msg =
-          data && data.message
-            ? data.message
-            : "We could not confirm delivery of your inquiry right now. Please try again or contact us on WhatsApp (+92 321 696 5630).";
-        showStatus("error", `<strong>Submission Notice:</strong> ${msg}`);
+        showStatus(
+          "error",
+          `We couldn't confirm your submission. Your information is still in the form. Please try again or contact us at <a href="mailto:${RECIPIENT_EMAIL}">${RECIPIENT_EMAIL}</a> or WhatsApp <a href="https://wa.me/923216965630">+92 321 696 5630</a>.`
+        );
       }
-    } catch (_err) {
-      const subject = encodeURIComponent(`Elite Clinics Inquiry: ${serviceSelect.value} — ${fullNameInput.value.trim()}`);
-      const body = encodeURIComponent(
-        `Full Name: ${fullNameInput.value.trim()}\n` +
-        `Age: ${ageInput.value.trim()}\n` +
-        `Phone Number: ${phoneInput.value.trim()}\n` +
-        (emailVal ? `Email Address: ${emailVal}\n` : "") +
-        `Dental Service Required: ${serviceSelect.value}\n\n` +
-        `Message:\n${messageInput.value.trim()}`
-      );
-      const waText = encodeURIComponent(
-        `Hello Elite Clinics, I would like to inquire about ${serviceSelect.value}. Name: ${fullNameInput.value.trim()}, Age: ${ageInput.value.trim()}, Phone: ${phoneInput.value.trim()}. ${messageInput.value.trim()}`
-      );
+    } catch (error) {
+      const message =
+        error.name === "AbortError"
+          ? "We couldn't confirm the submission before the connection timed out."
+          : "We couldn't connect to the form service.";
       showStatus(
         "error",
-        `<strong>Submission Timed Out / Network Error:</strong> The form service did not respond in time. To reach us immediately without delay, <a href="mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}" style="text-decoration:underline;font-weight:700;">send via Email (${RECIPIENT_EMAIL})</a> or <a href="https://wa.me/923216965630?text=${waText}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">send directly on WhatsApp (+92 321 696 5630)</a>.`
+        `${message} Your information is still in the form. Please try again or contact us at <a href="mailto:${RECIPIENT_EMAIL}">${RECIPIENT_EMAIL}</a> or WhatsApp <a href="https://wa.me/923216965630">+92 321 696 5630</a>.`
       );
     } finally {
       clearTimeout(timeoutId);

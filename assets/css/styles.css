@@ -2918,6 +2918,12 @@ textarea.form-control {
   color: var(--forest-dark);
 }
 
+.form-status--pending {
+  background-color: var(--bg-beige);
+  border: 1px solid var(--accent-sage);
+  color: var(--forest-dark);
+}
+
 .form-status--error {
   background-color: #fdf1f1;
   border: 1px solid #d58a8a;
