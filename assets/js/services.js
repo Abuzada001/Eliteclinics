@@ -377,7 +377,13 @@
     backdrop.classList.add("is-open");
     backdrop.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    if (closeBtn) closeBtn.focus();
+    if (closeBtn) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (backdrop.classList.contains("is-open")) closeBtn.focus({ preventScroll: true });
+        });
+      });
+    }
   }
 
   function closeModal() {
@@ -425,7 +431,30 @@
 
   document.addEventListener("keydown", (event) => {
     if (!backdrop || !backdrop.classList.contains("is-open")) return;
-    if (event.key === "Escape") closeModal();
+    if (event.key === "Escape") {
+      closeModal();
+      return;
+    }
+
+    if (event.key === "Tab") {
+      const focusableItems = Array.from(
+        backdrop.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((item) => item.getClientRects().length > 0);
+      const firstItem = focusableItems[0];
+      const lastItem = focusableItems[focusableItems.length - 1];
+
+      if (!backdrop.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? lastItem : firstItem).focus();
+      } else if (event.shiftKey && document.activeElement === firstItem) {
+        event.preventDefault();
+        lastItem.focus();
+      } else if (!event.shiftKey && document.activeElement === lastItem) {
+        event.preventDefault();
+        firstItem.focus();
+      }
+    }
+
     if (event.key === "ArrowLeft") {
       populateModal((activeIndex - 1 + SERVICES.length) % SERVICES.length);
     }

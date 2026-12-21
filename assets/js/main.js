@@ -38,7 +38,13 @@
       mobileNav.setAttribute("aria-hidden", "false");
       menuToggle.setAttribute("aria-expanded", "true");
       document.body.style.overflow = "hidden";
-      if (mobileClose) mobileClose.focus();
+      if (mobileClose) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (mobileNav.classList.contains("is-open")) mobileClose.focus({ preventScroll: true });
+          });
+        });
+      }
     };
 
     const closeMenu = () => {
@@ -61,8 +67,30 @@
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && mobileNav.classList.contains("is-open")) {
+      if (!mobileNav.classList.contains("is-open")) return;
+
+      if (event.key === "Escape") {
         closeMenu();
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusableItems = Array.from(
+          mobileNav.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter((item) => item.getClientRects().length > 0);
+        const firstItem = focusableItems[0];
+        const lastItem = focusableItems[focusableItems.length - 1];
+
+        if (!mobileNav.contains(document.activeElement)) {
+          event.preventDefault();
+          (event.shiftKey ? lastItem : firstItem).focus();
+        } else if (event.shiftKey && document.activeElement === firstItem) {
+          event.preventDefault();
+          lastItem.focus();
+        } else if (!event.shiftKey && document.activeElement === lastItem) {
+          event.preventDefault();
+          firstItem.focus();
+        }
       }
     });
   }

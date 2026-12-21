@@ -15,6 +15,21 @@
   const statusBox = document.getElementById("review-form-status");
   let isSubmitting = false;
 
+  const serviceImages = {
+    "Wisdom-Tooth Extraction": "wisdom-tooth-extraction",
+    "Simple Extraction": "simple-extraction",
+    "Tooth Extraction": "tooth-extraction",
+    "Root Canal Treatment": "root-canal-treatment",
+    "Teeth Scaling and Cleaning": "teeth-scaling-cleaning",
+    "Teeth Polishing": "teeth-polishing",
+    "Dental Fillings": "dental-fillings",
+    "Braces and Orthodontic Treatment": "braces-orthodontics",
+    "Dental Veneers": "dental-veneers",
+    "Dental Crowns and Bridges": "dental-crowns-bridges",
+    "Full Denture": "full-denture",
+    "Dental Implants": "dental-implants"
+  };
+
   function setFieldError(field, errorId, message) {
     if (message) field.setAttribute("aria-invalid", "true");
     else field.removeAttribute("aria-invalid");
@@ -83,6 +98,34 @@
   }
 
   function renderReview(review) {
+    const entry = document.createElement("div");
+    entry.className = "review-entry";
+
+    if (typeof review.treatment === "string" && review.treatment.trim()) {
+      const treatment = review.treatment.trim();
+      const imageSlug = serviceImages[treatment];
+      const service = document.createElement("div");
+      service.className = "review-service";
+
+      if (imageSlug) {
+        const image = document.createElement("img");
+        image.className = "review-service__image";
+        image.src = `assets/images/services/${imageSlug}-sm.webp`;
+        image.width = 440;
+        image.height = 330;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.alt = `Illustrative ${treatment} service image, not a photograph of this patient`;
+        service.append(image);
+      }
+
+      service.append(
+        makeTextElement("p", "review-service__name", treatment),
+        makeTextElement("span", "review-service__label", "Selected Service")
+      );
+      entry.append(service);
+    }
+
     const card = document.createElement("article");
     card.className = "review-card reveal";
 
@@ -98,11 +141,9 @@
     card.append(rating);
     card.append(makeTextElement("p", "review-card__text", review.review_text));
 
-    if (review.treatment) {
-      card.append(makeTextElement("p", "review-card__meta", review.treatment));
-    }
     card.append(makeTextElement("p", "review-card__date", formatDate(review.submitted_at)));
-    return card;
+    entry.append(card);
+    return entry;
   }
 
   async function loadApprovedReviews() {
