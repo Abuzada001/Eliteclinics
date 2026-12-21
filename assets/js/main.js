@@ -177,7 +177,7 @@
     { passive: true }
   );
 
-  // 5. Smooth count-up animation for key clinic figures (15+, 10+)
+  // 5. Smooth count-up animation for key clinic figures (15+, 12 treatments)
   const counters = document.querySelectorAll("[data-count-to]");
   if (counters.length > 0) {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -1,9 +1,9 @@
 # Elite Clinics
 
-> Modern, patient-first dental clinic in Faisalabad, Pakistan, combining 15+ years of clinical experience, 10+ specialized dental services, and international patients dealing experience.
+> Modern, patient-first dental clinic in Faisalabad, Pakistan, combining 15+ years of clinical experience, 12 dental treatments, and international patients dealing experience.
 
 ## Pages
-- [Home](https://elite-clinics.pages.dev/): Clinic overview, 15+ years experience, 10+ dental services, international patients care, THE ELITE DIFFERENCE, and patient FAQs.
+- [Home](https://elite-clinics.pages.dev/): Clinic overview, 15+ years experience, 12 dental treatments, international patients care, THE ELITE DIFFERENCE, and patient FAQs.
 - [Our Services](https://elite-clinics.pages.dev/services.html): Complete catalogue of 12 dental treatments with treatment explanations, purpose & benefits, and patient indications.
 - [Our Consultants](https://elite-clinics.pages.dev/consultants.html): Profiles for Sheikh Zaka Ur Rehman and Dr. Awais Qarni.
 - [Location & Hours](https://elite-clinics.pages.dev/location.html): Full clinic address, Google Maps directions link, seasonal opening hours, and phone/WhatsApp/email contacts.

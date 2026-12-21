@@ -98,12 +98,30 @@
   }
 
   function renderReview(review) {
-    const entry = document.createElement("div");
-    entry.className = "review-entry";
+    const card = document.createElement("article");
+    card.className = "review-card reveal";
+
+    const header = document.createElement("div");
+    header.className = "review-card__header";
+    const identity = document.createElement("div");
+    identity.className = "review-card__identity";
+
+    const patientName = typeof review.patient_name === "string" && review.patient_name.trim()
+      ? review.patient_name
+      : "A Valued Patient";
+    identity.append(makeTextElement("h3", "review-card__name", patientName));
+
+    const rating = document.createElement("p");
+    rating.className = "review-card__rating";
+    rating.setAttribute("aria-label", `${review.rating} out of 5 stars`);
+    rating.textContent = "★".repeat(review.rating);
+    identity.append(rating);
+    header.append(identity);
 
     if (typeof review.treatment === "string" && review.treatment.trim()) {
       const treatment = review.treatment.trim();
       const imageSlug = serviceImages[treatment];
+      card.classList.add("review-card--with-service");
       const service = document.createElement("div");
       service.className = "review-service";
 
@@ -123,27 +141,13 @@
         makeTextElement("p", "review-service__name", treatment),
         makeTextElement("span", "review-service__label", "Selected Service")
       );
-      entry.append(service);
+      header.append(service);
     }
 
-    const card = document.createElement("article");
-    card.className = "review-card reveal";
-
-    const patientName = typeof review.patient_name === "string" && review.patient_name.trim()
-      ? review.patient_name
-      : "A Valued Patient";
-    card.append(makeTextElement("h3", "review-card__name", patientName));
-
-    const rating = document.createElement("p");
-    rating.className = "review-card__rating";
-    rating.setAttribute("aria-label", `${review.rating} out of 5 stars`);
-    rating.textContent = "★".repeat(review.rating);
-    card.append(rating);
+    card.append(header);
     card.append(makeTextElement("p", "review-card__text", review.review_text));
-
     card.append(makeTextElement("p", "review-card__date", formatDate(review.submitted_at)));
-    entry.append(card);
-    return entry;
+    return card;
   }
 
   async function loadApprovedReviews() {
