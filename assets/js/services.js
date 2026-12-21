@@ -305,7 +305,7 @@
               Treatment Details
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
-            <a class="product-card__book" href="contact.html?service=${encodeURIComponent(service.name)}">Inquire</a>
+            <a class="product-card__book" href="/contact?service=${encodeURIComponent(service.name)}">Inquire</a>
           </div>
         </div>
       `;
@@ -341,7 +341,7 @@
           <p><strong>Purpose &amp; Benefits:</strong></p>
           <ul class="service-modal__list">${benefitsHtml}</ul>
           <p><strong>Who May Need It:</strong> ${service.whoNeeds}</p>
-          <p style="margin-top:0.5rem;"><a class="btn btn--soft btn--sm" href="contact.html?service=${encodeURIComponent(service.name)}">Inquire About ${service.name}</a></p>
+          <p style="margin-top:0.5rem;"><a class="btn btn--soft btn--sm" href="/contact?service=${encodeURIComponent(service.name)}">Inquire About ${service.name}</a></p>
         </div>
       `;
       fragment.appendChild(details);
@@ -363,7 +363,7 @@
     modalExplanation.textContent = service.explanation;
     modalWho.textContent = service.whoNeeds;
     modalBenefits.innerHTML = service.benefits.map((item) => `<li>${item}</li>`).join("");
-    modalBookBtn.href = `contact.html?service=${encodeURIComponent(service.name)}`;
+    modalBookBtn.href = `/contact?service=${encodeURIComponent(service.name)}`;
 
     if (window.location.hash !== "#" + service.id) {
       history.replaceState(null, "", "#" + service.id);
